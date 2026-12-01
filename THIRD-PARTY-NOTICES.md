@@ -41,7 +41,7 @@ PERFORMANCE OF THIS SOFTWARE.
 Used by:
 
 - [sonic-number 0.1.3](https://github.com/cloudwego/sonic-rs)
-- [sonic-rs 0.5.11](https://github.com/cloudwego/sonic-rs)
+- [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 
 ````text
                                  Apache License
@@ -251,7 +251,7 @@ Used by:
 Used by:
 
 - [sonic-number 0.1.3](https://github.com/cloudwego/sonic-rs)
-- [sonic-rs 0.5.11](https://github.com/cloudwego/sonic-rs)
+- [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 - [sonic-simd 0.1.4](https://github.com/cloudwego/sonic-rs)
 
 ````text
@@ -460,7 +460,7 @@ Used by:
 
 Used by:
 
-- [sonic-rs 0.5.11](https://github.com/cloudwego/sonic-rs)
+- [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 
 ````text
                                  Apache License
@@ -3205,7 +3205,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [bytes 1.12.1](https://github.com/tokio-rs/bytes)
+- [bytes 1.12.2](https://github.com/tokio-rs/bytes)
 
 ````text
 Copyright (c) 2018 Carl Lerche
@@ -5700,7 +5700,7 @@ SOFTWARE.
 Used by:
 
 - [sonic-number 0.1.3](https://github.com/cloudwego/sonic-rs)
-- [sonic-rs 0.5.11](https://github.com/cloudwego/sonic-rs)
+- [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 
 ````text
 MIT License
@@ -5888,7 +5888,7 @@ Used by:
 - [serde_core 1.0.229](https://github.com/serde-rs/serde)
 - [serde_derive 1.0.229](https://github.com/serde-rs/serde)
 - [serde_json 1.0.154](https://github.com/serde-rs/json)
-- [sonic-rs 0.5.11](https://github.com/cloudwego/sonic-rs)
+- [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 - [syn 2.0.119](https://github.com/dtolnay/syn)
 - [syn 3.0.9](https://github.com/dtolnay/syn)
 - [thiserror-impl 2.0.21](https://github.com/dtolnay/thiserror)
