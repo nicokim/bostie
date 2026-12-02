@@ -41,7 +41,7 @@ pip install "bostie[testing]"
 
 맞는 wheel이 없으면 pip이 소스 배포판에서 bostie를 빌드합니다. 저장소 클론을 `pip install path/to/bostie`로 설치할 때도 마찬가지입니다. 빌드에는 다음이 필요합니다.
 
-- [rustup](https://rustup.rs)으로 설치한 Rust 1.100.1 이상.
+- [rustup](https://rustup.rs)으로 설치한 Rust 1.100 이상.
 - libopus를 빌드할 [CMake](https://cmake.org/download/)와 C 컴파일러.
 
 빌드 과정에서 Rust 코어와 libopus를 컴파일하므로 몇 분 정도 걸립니다.

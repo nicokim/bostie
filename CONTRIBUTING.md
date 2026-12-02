@@ -4,7 +4,7 @@ Thanks for helping with bostie. Questions, bug reports and feature ideas go in t
 
 ## Setup
 
-You need Python 3.12 or newer, [Rust](https://rustup.rs) 1.100.1 or newer, [uv](https://docs.astral.sh/uv/) and [CMake](https://cmake.org/download/), which builds the bundled libopus.
+You need Python 3.12 or newer, [Rust](https://rustup.rs) 1.100 or newer, [uv](https://docs.astral.sh/uv/) and [CMake](https://cmake.org/download/), which builds the bundled libopus.
 
 ```sh
 uv sync                    # builds the Rust extension and installs the dev tools

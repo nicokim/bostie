@@ -40,7 +40,7 @@ Voice needs nothing else: decoding, Opus and encryption are compiled into bostie
 
 Where no wheel fits, pip builds bostie from its source distribution. So does installing a clone of the repository with `pip install path/to/bostie`. The build needs:
 
-- Rust 1.100.1 or newer, installed with [rustup](https://rustup.rs).
+- Rust 1.100 or newer, installed with [rustup](https://rustup.rs).
 - [CMake](https://cmake.org/download/) and a C compiler, which build libopus.
 
 It compiles the Rust core and libopus, which takes a few minutes.

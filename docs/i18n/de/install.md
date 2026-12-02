@@ -41,7 +41,7 @@ Für Sprachkanäle brauchst du nichts weiter: Dekodierung, Opus und Verschlüsse
 
 Wo kein Wheel passt, baut pip bostie aus seiner Quelldistribution. Das gilt auch, wenn du einen Klon des Repositorys mit `pip install path/to/bostie` installierst. Der Build braucht:
 
-- Rust 1.100.1 oder neuer, installiert mit [rustup](https://rustup.rs).
+- Rust 1.100 oder neuer, installiert mit [rustup](https://rustup.rs).
 - [CMake](https://cmake.org/download/) und einen C-Compiler, die libopus bauen.
 
 Er kompiliert den Rust-Kern und libopus, was ein paar Minuten dauert.
