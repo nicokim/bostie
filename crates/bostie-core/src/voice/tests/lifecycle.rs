@@ -182,6 +182,7 @@ async fn a_panicking_connection_task_is_ended_by_its_supervisor() {
     let (info, media) = harness
         .voice
         .with_connection(guild(), |handle| {
+            handle.supervisor.abort();
             (Arc::clone(&handle.info), Arc::clone(&handle.media))
         })
         .unwrap();
