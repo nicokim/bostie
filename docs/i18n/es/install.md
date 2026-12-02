@@ -41,7 +41,7 @@ La voz no necesita nada más: la decodificación, Opus y el cifrado vienen compi
 
 Cuando ningún wheel sirve, pip compila bostie a partir de su distribución de código fuente. Lo mismo pasa al instalar un clon del repositorio con `pip install path/to/bostie`. La compilación necesita:
 
-- Rust 1.95 o posterior, instalado con [rustup](https://rustup.rs).
+- Rust 1.100 o posterior, instalado con [rustup](https://rustup.rs).
 - [CMake](https://cmake.org/download/) y un compilador de C, que compilan libopus.
 
 Compila el núcleo en Rust y libopus, lo que tarda unos minutos.

@@ -23,9 +23,7 @@ struct Payload<T> {
 }
 
 pub(crate) fn command(op: u8, d: impl Serialize) -> Bytes {
-    sonic_rs::to_vec(&Payload { op, d })
-        .map(Bytes::from)
-        .unwrap_or_default()
+    sonic_rs::to_vec(&Payload { op, d }).map_or_default(Bytes::from)
 }
 
 pub(crate) fn tree(keys: &[&str]) -> PointerTree {
