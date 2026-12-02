@@ -807,8 +807,8 @@ Used by:
 
 Used by:
 
-- [zstd-safe 8.3.0](https://github.com/gyscos/zstd-rs)
-- [zstd-sys 2.1.3+zstd.1.5.7](https://github.com/gyscos/zstd-rs)
+- [zstd-safe 8.4.0](https://github.com/gyscos/zstd-rs)
+- [zstd-sys 2.2.0+zstd.1.6.0](https://github.com/gyscos/zstd-rs)
 
 ````text
 BSD 3-Clause License
@@ -844,7 +844,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- [zstd-sys 2.1.3+zstd.1.5.7](https://github.com/gyscos/zstd-rs)
+- [zstd-sys 2.2.0+zstd.1.6.0](https://github.com/gyscos/zstd-rs)
 
 ````text
 BSD License
@@ -1499,7 +1499,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- [rustls-webpki 0.103.16](https://github.com/rustls/webpki)
+- [rustls-webpki 0.103.17](https://github.com/rustls/webpki)
 
 ````text
 Except as otherwise noted, this project is licensed under the following
@@ -2080,7 +2080,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [mio 1.2.4](https://github.com/tokio-rs/mio)
+- [mio 1.2.5](https://github.com/tokio-rs/mio)
 
 ````text
 Copyright (c) 2014 Carl Lerche and other MIO contributors
@@ -2208,7 +2208,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 
 - [bitflags 2.13.2](https://github.com/bitflags/bitflags)
-- [log 0.4.34](https://github.com/rust-lang/log)
+- [log 0.4.35](https://github.com/rust-lang/log)
 - [num-complex 0.4.6](https://github.com/rust-num/num-complex)
 - [num-derive 0.4.2](https://github.com/rust-num/num-derive)
 - [num-integer 0.1.47](https://github.com/rust-num/num-integer)
@@ -2246,7 +2246,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [hyper 1.12.0](https://github.com/hyperium/hyper)
+- [hyper 1.13.0](https://github.com/hyperium/hyper)
 
 ````text
 Copyright (c) 2014-2026 Sean McArthur
@@ -2580,7 +2580,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 
 - [hashbrown 0.16.1](https://github.com/rust-lang/hashbrown)
-- [hashbrown 0.17.1](https://github.com/rust-lang/hashbrown)
+- [hashbrown 0.17.2](https://github.com/rust-lang/hashbrown)
 
 ````text
 Copyright (c) 2016 Amanieu d'Antras
@@ -3039,7 +3039,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [h2 0.4.20](https://github.com/hyperium/h2)
+- [h2 0.4.21](https://github.com/hyperium/h2)
 
 ````text
 Copyright (c) 2017 h2 authors
@@ -3238,7 +3238,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [smallvec 1.16.4](https://github.com/servo/rust-smallvec)
+- [smallvec 1.16.6](https://github.com/smallvec/smallvec)
 
 ````text
 Copyright (c) 2018 The Servo Project Developers
@@ -3563,7 +3563,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [aes 0.9.3](https://github.com/RustCrypto/block-ciphers)
+- [aes 0.9.4](https://github.com/RustCrypto/block-ciphers)
 
 ````text
 Copyright (c) 2018-2024 The RustCrypto Project Developers
@@ -3731,7 +3731,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [zeroize 1.9.1](https://github.com/RustCrypto/utils)
+- [zeroize 1.9.2](https://github.com/RustCrypto/utils)
 
 ````text
 Copyright (c) 2018-2026 The RustCrypto Project Developers
@@ -3830,7 +3830,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [bumpalo 3.20.3](https://github.com/fitzgen/bumpalo)
+- [bumpalo 3.20.4](https://github.com/fitzgen/bumpalo)
 
 ````text
 Copyright (c) 2019 Nick Fitzgerald
@@ -5021,7 +5021,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [inout 0.2.5](https://github.com/RustCrypto/utils)
+- [inout 0.2.6](https://github.com/RustCrypto/utils)
 
 ````text
 Copyright (c) 2022-2025 The RustCrypto Project Developers
@@ -5089,7 +5089,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [rustls-pki-types 1.15.1](https://github.com/rustls/pki-types)
+- [rustls-pki-types 1.16.0](https://github.com/rustls/pki-types)
 
 ````text
 Copyright (c) 2023 Dirkjan Ochtman <dirkjan@ochtman.nl>
@@ -5244,7 +5244,7 @@ SOFTWARE.
 
 Used by:
 
-- [ctutils 0.4.6](https://github.com/RustCrypto/utils)
+- [ctutils 0.4.8](https://github.com/RustCrypto/utils)
 
 ````text
 Copyright (c) 2025-2026 The RustCrypto Project Developers
@@ -5527,7 +5527,7 @@ SOFTWARE.
 
 Used by:
 
-- [zerocopy 0.8.63](https://github.com/google/zerocopy)
+- [zerocopy 0.8.66](https://github.com/google/zerocopy)
 
 ````text
 Copyright 2023 The Fuchsia Authors
@@ -5561,7 +5561,8 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [utf8_iter 1.0.4](https://github.com/hsivonen/utf8_iter)
+- [utf8_iter 1.1.0](https://github.com/hsivonen/utf8_iter)
+- [utf_types 1.0.0](https://github.com/hsivonen/utf_types)
 
 ````text
 Copyright Mozilla Foundation
@@ -5875,10 +5876,10 @@ Used by:
 - [displaydoc 0.2.7](https://github.com/yaahc/displaydoc)
 - [fastrand 2.5.0](https://github.com/smol-rs/fastrand)
 - [group 0.13.0](https://github.com/zkcrypto/group)
-- [itoa 1.0.18](https://github.com/dtolnay/itoa)
+- [itoa 1.0.19](https://github.com/dtolnay/itoa)
 - [lazy_static 1.5.1](https://github.com/rust-lang-nursery/lazy-static.rs)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
-- [pin-project-lite 0.2.17](https://github.com/taiki-e/pin-project-lite)
+- [pin-project-lite 0.2.19](https://github.com/taiki-e/pin-project-lite)
 - [proc-macro2 1.0.107](https://github.com/dtolnay/proc-macro2)
 - [quote 1.0.47](https://github.com/dtolnay/quote)
 - [ref-cast-impl 1.0.27](https://github.com/dtolnay/ref-cast)
@@ -5890,7 +5891,7 @@ Used by:
 - [serde_json 1.0.154](https://github.com/serde-rs/json)
 - [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 - [syn 2.0.119](https://github.com/dtolnay/syn)
-- [syn 3.0.9](https://github.com/dtolnay/syn)
+- [syn 3.0.10](https://github.com/dtolnay/syn)
 - [thiserror-impl 2.0.21](https://github.com/dtolnay/thiserror)
 - [thiserror 2.0.21](https://github.com/dtolnay/thiserror)
 - [unicode-ident 1.0.27](https://github.com/dtolnay/unicode-ident)
