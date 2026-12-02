@@ -126,17 +126,14 @@ impl ExternalSenderFake {
     }
 
     pub(crate) fn awaiting(&self) -> Vec<UserId> {
-        self.round
-            .as_ref()
-            .map(|round| {
-                round
-                    .committers
-                    .iter()
-                    .filter(|id| !round.commits.contains_key(id))
-                    .map(|&id| UserId::from(id))
-                    .collect()
-            })
-            .unwrap_or_default()
+        self.round.as_ref().map_or_default(|round| {
+            round
+                .committers
+                .iter()
+                .filter(|id| !round.commits.contains_key(id))
+                .map(|&id| UserId::from(id))
+                .collect()
+        })
     }
 
     pub(crate) fn has_round(&self) -> bool {

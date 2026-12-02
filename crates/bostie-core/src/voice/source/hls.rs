@@ -435,8 +435,7 @@ mod tests {
             .lock()
             .unwrap()
             .get(path)
-            .map(|mime| format!("content-type: {mime}\r\n"))
-            .unwrap_or_default();
+            .map_or_default(|mime| format!("content-type: {mime}\r\n"));
         let response = match body {
             Some(body) => [
                 format!(

@@ -41,7 +41,7 @@ pip install "bostie[testing]"
 
 如果没有合适的 wheel，pip 会从 bostie 的源码分发包构建它。用 `pip install path/to/bostie` 安装仓库的克隆时也是如此。构建需要：
 
-- Rust 1.95 或更高版本，通过 [rustup](https://rustup.rs) 安装。
+- Rust 1.100.1 或更高版本，通过 [rustup](https://rustup.rs) 安装。
 - [CMake](https://cmake.org/download/) 和一个 C 编译器，用于构建 libopus。
 
 构建过程会编译 Rust 核心和 libopus，需要几分钟。
