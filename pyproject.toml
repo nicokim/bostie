@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT OR Apache-2.0"
 license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD-PARTY-NOTICES.md"]
 requires-python = ">=3.12"
-dependencies = ["msgspec>=0.22.0"]
+dependencies = ["msgspec>=0.23.0"]
 dynamic = ["version"]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
