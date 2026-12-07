@@ -5888,7 +5888,7 @@ Used by:
 - [serde_bytes 0.11.19](https://github.com/serde-rs/bytes)
 - [serde_core 1.0.229](https://github.com/serde-rs/serde)
 - [serde_derive 1.0.229](https://github.com/serde-rs/serde)
-- [serde_json 1.0.154](https://github.com/serde-rs/json)
+- [serde_json 1.0.157](https://github.com/serde-rs/json)
 - [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 - [syn 2.0.119](https://github.com/dtolnay/syn)
 - [syn 3.0.10](https://github.com/dtolnay/syn)
