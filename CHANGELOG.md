@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.4](https://github.com/nicokim/bostie/compare/v0.3.3...v0.3.4) (2026-12-07)
+
+
+### Miscellaneous Chores
+
+* release 0.3.4 ([#61](https://github.com/nicokim/bostie/issues/61)) ([d38a7b7](https://github.com/nicokim/bostie/commit/d38a7b7aac75addb304d3463d7d7cc8c101e2707))
+
 ## [0.3.3](https://github.com/nicokim/bostie/compare/v0.3.2...v0.3.3) (2026-11-19)
 
 
