@@ -1100,7 +1100,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- [opusic-sys 0.7.6](https://github.com/DoumanAsh/opusic-sys)
+- [opusic-sys 0.7.9](https://github.com/DoumanAsh/opusic-sys)
 
 ````text
 Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic,
@@ -3304,7 +3304,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [ahash 0.8.12](https://github.com/tkaitchuck/ahash)
+- [ahash 0.8.15](https://github.com/tkaitchuck/ahash)
 
 ````text
 Copyright (c) 2018 Tom Kaitchuck
@@ -5387,7 +5387,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 Used by:
 
-- [ipnet 2.12.2](https://github.com/krisprice/ipnet)
+- [ipnet 2.12.3](https://github.com/krisprice/ipnet)
 
 ````text
 Copyright 2017 Juniper Networks, Inc.
