@@ -42,7 +42,7 @@ L'échappement n'est qu'une couche ; [`allowed_mentions`](responses.md#allowed-
 
 ## URL du CDN { #cdn-urls }
 
-`bostie.cdn` construit les URL des images que Discord stocke. Chaque fonction prend les id et le hash de l'image depuis un modèle, plus `size`, une puissance de deux de 16 à 4096, et `format`, parmi `"png"`, `"jpg"`, `"jpeg"`, `"webp"` (la valeur par défaut) ou `"gif"`. Une image animée, dont le hash commence par `a_`, reste animée en WebP ou en GIF ; `"gif"` pour une image fixe, ou une taille hors de la liste, lève `ValueError`. `await bot.http.read(url)` en télécharge une, comme l'explique le [guide REST](rest.md#downloading-files).
+`bostie.cdn` construit les URL des images que Discord stocke. Chaque fonction prend les id et le hash de l'image depuis un modèle, plus `size`, une puissance de deux de 16 à 4096, et `format`, parmi `"png"`, `"jpg"`, `"jpeg"`, `"webp"` (la valeur par défaut), `"avif"` ou `"gif"`. Une image animée, dont le hash commence par `a_`, reste animée en WebP, en AVIF ou en GIF ; `"gif"` pour une image fixe, ou une taille hors de la liste, lève `ValueError`. `await bot.http.read(url)` en télécharge une, comme l'explique le [guide REST](rest.md#downloading-files).
 
 | Fonction | Image |
 |---|---|

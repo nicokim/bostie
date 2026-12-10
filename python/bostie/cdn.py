@@ -8,9 +8,9 @@ _MEDIA = "https://media.discordapp.net"
 _SIZES = frozenset(1 << power for power in range(4, 13))
 _STICKER_PACK_APPLICATION = 710982414301790216
 
-type ImageFormat = Literal["png", "jpg", "jpeg", "webp", "gif"]
+type ImageFormat = Literal["png", "jpg", "jpeg", "webp", "avif", "gif"]
 
-_STILL: tuple[ImageFormat, ...] = ("png", "jpg", "jpeg", "webp")
+_STILL: tuple[ImageFormat, ...] = ("png", "jpg", "jpeg", "webp", "avif")
 _ANIMATED: tuple[ImageFormat, ...] = (*_STILL, "gif")
 
 
@@ -216,6 +216,6 @@ def _image(
     if size is not None and size not in _SIZES:
         raise ValueError(f"size must be a power of two from 16 to 4096, got {size}")
     query = [f"size={size}"] if size is not None else []
-    if animated and format == "webp":
+    if animated and format in {"webp", "avif"}:
         query.append("animated=true")
     return f"{_BASE}/{path}.{format}" + (f"?{'&'.join(query)}" if query else "")

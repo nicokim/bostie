@@ -42,7 +42,7 @@ Escaping ist nur eine Schicht; [`allowed_mentions`](responses.md#allowed-mention
 
 ## CDN-URLs { #cdn-urls }
 
-`bostie.cdn` baut die URLs von Bildern, die Discord speichert. Jede Funktion nimmt die IDs und den Bild-Hash aus einem Modell, dazu `size`, eine Zweierpotenz von 16 bis 4096, und `format`, eines von `"png"`, `"jpg"`, `"jpeg"`, `"webp"` (der Standard) oder `"gif"`. Ein animiertes Bild, dessen Hash mit `a_` beginnt, bleibt in WebP oder GIF animiert; `"gif"` für ein Standbild oder eine Größe außerhalb der Liste löst `ValueError` aus. `await bot.http.read(url)` lädt eines herunter, wie die [REST-Anleitung](rest.md#downloading-files) erklärt.
+`bostie.cdn` baut die URLs von Bildern, die Discord speichert. Jede Funktion nimmt die IDs und den Bild-Hash aus einem Modell, dazu `size`, eine Zweierpotenz von 16 bis 4096, und `format`, eines von `"png"`, `"jpg"`, `"jpeg"`, `"webp"` (der Standard), `"avif"` oder `"gif"`. Ein animiertes Bild, dessen Hash mit `a_` beginnt, bleibt in WebP, AVIF oder GIF animiert; `"gif"` für ein Standbild oder eine Größe außerhalb der Liste löst `ValueError` aus. `await bot.http.read(url)` lädt eines herunter, wie die [REST-Anleitung](rest.md#downloading-files) erklärt.
 
 | Funktion | Bild |
 |---|---|

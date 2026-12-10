@@ -42,7 +42,7 @@ description: "用 bostie.fmt 的提及、时间戳和 Markdown 转义格式化 D
 
 ## CDN URL { #cdn-urls }
 
-`bostie.cdn` 用于构建 Discord 所存储图片的 URL。每个函数都接受模型中的 ID 和图片哈希，以及 `size`（16 到 4096 之间的 2 的幂）和 `format`（`"png"`、`"jpg"`、`"jpeg"`、`"webp"`（默认）或 `"gif"` 之一）。哈希以 `a_` 开头的动态图片在 WebP 或 GIF 格式下仍保持动态；对静态图片使用 `"gif"`，或使用不在列表中的尺寸，会引发 `ValueError`。`await bot.http.read(url)` 可以下载图片，[REST 指南](rest.md#downloading-files)中有说明。
+`bostie.cdn` 用于构建 Discord 所存储图片的 URL。每个函数都接受模型中的 ID 和图片哈希，以及 `size`（16 到 4096 之间的 2 的幂）和 `format`（`"png"`、`"jpg"`、`"jpeg"`、`"webp"`（默认）、`"avif"` 或 `"gif"` 之一）。哈希以 `a_` 开头的动态图片在 WebP、AVIF 或 GIF 格式下仍保持动态；对静态图片使用 `"gif"`，或使用不在列表中的尺寸，会引发 `ValueError`。`await bot.http.read(url)` 可以下载图片，[REST 指南](rest.md#downloading-files)中有说明。
 
 | 函数 | 图片 |
 |---|---|
