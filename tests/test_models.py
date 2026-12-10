@@ -15,6 +15,7 @@ from bostie.enums import (
     ChannelType,
     ComponentType,
     EmbedFlags,
+    EmbedType,
     GuildFeature,
     MessageFlags,
     OptionType,
@@ -38,6 +39,7 @@ from bostie.models import (
     Container,
     DisplayNameStyles,
     Embed,
+    EmbedAudio,
     Entitlement,
     FileComponent,
     InteractionMetadata,
@@ -146,6 +148,26 @@ def test_a_link_preview_embed_decodes_its_components() -> None:
 
     assert link.flags == EmbedFlags.CONTAINS_GORE_CONTENT
     assert link.components == (TextDisplay(content="A preview"),)
+
+
+def test_an_audio_link_preview_decodes_its_player() -> None:
+    audio = {"url": "https://example.com/a.mp3", "content_type": "audio/mpeg"}
+
+    embed = decoder(Embed).decode(
+        msgspec.json.encode({"type": "audio", "audio": audio})
+    )
+
+    assert embed.type is EmbedType.AUDIO
+    assert embed.audio == EmbedAudio(**audio)
+
+
+def test_a_bot_join_message_names_who_added_the_bot() -> None:
+    actor = MESSAGE["author"] | {"id": "42", "username": "admin"}
+
+    joined = decode(Message, msgspec.json.encode(MESSAGE | {"type": 7, "actor": actor}))
+
+    assert joined.actor is not None
+    assert joined.actor.id == 42
 
 
 def test_components_decode_known_types_and_keep_unknown_ones() -> None:

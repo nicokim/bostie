@@ -42,7 +42,7 @@ Discord が表示するテキストと URL は、3 つの小さなモジュー�
 
 ## CDN URL { #cdn-urls }
 
-`bostie.cdn` は、Discord が保存している画像の URL を組み立てます。どの関数も、モデルから得た ID と画像のハッシュに加えて、16 から 4096 までの 2 のべき乗である `size` と、`"png"`、`"jpg"`、`"jpeg"`、`"webp"`（既定）、`"gif"` のいずれかである `format` を受け取ります。ハッシュが `a_` で始まるアニメーション画像は、WebP または GIF ではアニメーションのままになります。静止画に `"gif"` を指定したり、一覧にないサイズを指定したりすると `ValueError` が送出されます。[REST のガイド](rest.md#downloading-files)で説明しているとおり、`await bot.http.read(url)` で画像をダウンロードできます。
+`bostie.cdn` は、Discord が保存している画像の URL を組み立てます。どの関数も、モデルから得た ID と画像のハッシュに加えて、16 から 4096 までの 2 のべき乗である `size` と、`"png"`、`"jpg"`、`"jpeg"`、`"webp"`（既定）、`"avif"`、`"gif"` のいずれかである `format` を受け取ります。ハッシュが `a_` で始まるアニメーション画像は、WebP、AVIF、GIF ではアニメーションのままになります。静止画に `"gif"` を指定したり、一覧にないサイズを指定したりすると `ValueError` が送出されます。[REST のガイド](rest.md#downloading-files)で説明しているとおり、`await bot.http.read(url)` で画像をダウンロードできます。
 
 | 関数 | 画像 |
 |---|---|

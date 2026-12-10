@@ -42,7 +42,7 @@ O escape é uma camada; [`allowed_mentions`](responses.md#allowed-mentions) deci
 
 ## URLs da CDN { #cdn-urls }
 
-`bostie.cdn` monta as URLs das imagens que o Discord guarda. Cada função recebe os IDs e o hash da imagem de um modelo, além de `size`, uma potência de dois de 16 a 4096, e `format`, um entre `"png"`, `"jpg"`, `"jpeg"`, `"webp"` (o padrão) ou `"gif"`. Uma imagem animada, cujo hash começa com `a_`, continua animada em WebP ou GIF; `"gif"` para uma imagem estática, ou um tamanho fora da lista, levanta `ValueError`. `await bot.http.read(url)` baixa uma delas, como o [guia de REST](rest.md#downloading-files) explica.
+`bostie.cdn` monta as URLs das imagens que o Discord guarda. Cada função recebe os IDs e o hash da imagem de um modelo, além de `size`, uma potência de dois de 16 a 4096, e `format`, um entre `"png"`, `"jpg"`, `"jpeg"`, `"webp"` (o padrão), `"avif"` ou `"gif"`. Uma imagem animada, cujo hash começa com `a_`, continua animada em WebP, AVIF ou GIF; `"gif"` para uma imagem estática, ou um tamanho fora da lista, levanta `ValueError`. `await bot.http.read(url)` baixa uma delas, como o [guia de REST](rest.md#downloading-files) explica.
 
 | Função | Imagem |
 |---|---|

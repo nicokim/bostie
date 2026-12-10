@@ -601,6 +601,7 @@ class EmbedType(DiscordStrEnum):
     RICH = "rich"
     IMAGE = "image"
     VIDEO = "video"
+    AUDIO = "audio"
     GIFV = "gifv"
     ARTICLE = "article"
     LINK = "link"

@@ -42,7 +42,7 @@ description: "bostie.fmt로 멘션, 타임스탬프, 마크다운 이스케이�
 
 ## CDN URL { #cdn-urls }
 
-`bostie.cdn`은 Discord가 저장한 이미지의 URL을 만듭니다. 각 함수는 모델에서 가져온 ID와 이미지 해시를 받고, 추가로 16부터 4096까지의 2의 거듭제곱인 `size`와 `"png"`, `"jpg"`, `"jpeg"`, `"webp"`(기본값), `"gif"` 중 하나인 `format`을 받습니다. 해시가 `a_`로 시작하는 애니메이션 이미지는 WebP나 GIF에서 애니메이션이 유지됩니다. 정지 이미지에 `"gif"`를 지정하거나 목록에 없는 크기를 지정하면 `ValueError`가 발생합니다. 이미지를 내려받으려면 [REST 가이드](rest.md#downloading-files)에서 설명하듯 `await bot.http.read(url)`을 사용합니다.
+`bostie.cdn`은 Discord가 저장한 이미지의 URL을 만듭니다. 각 함수는 모델에서 가져온 ID와 이미지 해시를 받고, 추가로 16부터 4096까지의 2의 거듭제곱인 `size`와 `"png"`, `"jpg"`, `"jpeg"`, `"webp"`(기본값), `"avif"`, `"gif"` 중 하나인 `format`을 받습니다. 해시가 `a_`로 시작하는 애니메이션 이미지는 WebP, AVIF, GIF에서 애니메이션이 유지됩니다. 정지 이미지에 `"gif"`를 지정하거나 목록에 없는 크기를 지정하면 `ValueError`가 발생합니다. 이미지를 내려받으려면 [REST 가이드](rest.md#downloading-files)에서 설명하듯 `await bot.http.read(url)`을 사용합니다.
 
 | 함수 | 이미지 |
 |---|---|

@@ -163,6 +163,15 @@ class EmbedMedia(Builder, kw_only=True):
     flags: EmbedMediaFlags | None = None
 
 
+class EmbedAudio(Builder, kw_only=True):
+    """The audio of a link preview, which plays inline."""
+
+    url: str | None = None
+    proxy_url: str | None = None
+    content_type: str | None = None
+    description: str | None = None
+
+
 class EmbedProvider(Builder, kw_only=True):
     name: str | None = None
     url: str | None = None
@@ -181,6 +190,7 @@ class Embed(Builder, kw_only=True):
     image: EmbedMedia | None = None
     thumbnail: EmbedMedia | None = None
     video: EmbedMedia | None = None
+    audio: EmbedAudio | None = None
     provider: EmbedProvider | None = None
     author: EmbedAuthor | None = None
     fields: tuple[EmbedField, ...] = ()
@@ -485,6 +495,7 @@ class _Message(PartialMessage, kw_only=True):
     role_subscription_data: RoleSubscriptionData | None = None
     resolved: Resolved | None = None
     call: MessageCall | None = None
+    actor: User | None = None
 
     @property
     def interaction_metadata(self) -> InteractionMetadata | None:

@@ -19,6 +19,10 @@ ANIMATED = "a_1269e74af4df7417b13759eae50c83dc"
             cdn.user_avatar(USER, ANIMATED, size=64),
             f"{CDN}/avatars/{USER}/{ANIMATED}.webp?size=64&animated=true",
         ),
+        (
+            cdn.user_avatar(USER, ANIMATED, format="avif"),
+            f"{CDN}/avatars/{USER}/{ANIMATED}.avif?animated=true",
+        ),
         (cdn.guild_icon(1, ANIMATED, format="gif"), f"{CDN}/icons/1/{ANIMATED}.gif"),
         (
             cdn.member_avatar(1, 2, STILL, format="png"),
