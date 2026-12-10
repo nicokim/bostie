@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/nicokim/bostie/compare/v0.3.4...v0.4.0) (2026-12-10)
+
+
+### Features
+
+* add message actors, audio embeds and AVIF images ([#63](https://github.com/nicokim/bostie/issues/63)) ([9e782a8](https://github.com/nicokim/bostie/commit/9e782a8464f61a7f68645482654ffecfd017bb60))
+
 ## [0.3.4](https://github.com/nicokim/bostie/compare/v0.3.3...v0.3.4) (2026-12-07)
 
 
