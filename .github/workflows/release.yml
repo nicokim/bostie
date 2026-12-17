@@ -50,7 +50,7 @@ jobs:
         with:
           persist-credentials: false
       - if: matrix.freethreaded
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
       - if: matrix.freethreaded
@@ -67,7 +67,7 @@ jobs:
           manylinux: ${{ matrix.manylinux }}
           args: --profile dist --locked --out dist ${{ matrix.interpreters }} ${{ steps.freethreaded.outputs.interpreters }}
       - if: matrix.smoke
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: false
       - if: matrix.smoke
