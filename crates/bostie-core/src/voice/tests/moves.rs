@@ -38,7 +38,9 @@ async fn a_server_first_move_announced_after_dave_started_joins_the_new_channel_
 }
 
 async fn server_first_move(announced_after: &[u8]) {
-    let mut harness = Harness::with(|config| config.dave_protocol_version = 1).await;
+    let mut tuning = tuning();
+    tuning.connection.discovery_interval = Duration::from_millis(500);
+    let mut harness = Harness::build(|config| config.dave_protocol_version = 1, None, tuning).await;
     harness.connected().await;
     harness.server.expect_op(op::IDENTIFY).await;
     harness.server.sfu.ignore_discoveries(1);
