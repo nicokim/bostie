@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/nicokim/bostie/compare/v0.4.0...v0.5.0) (2026-12-19)
+
+
+### Features
+
+* add overflow menus, collapsibles, color pickers and thumbnail sizes ([#69](https://github.com/nicokim/bostie/issues/69)) ([5c1eca1](https://github.com/nicokim/bostie/commit/5c1eca10939810b62c91070e8353a995f3f63e18))
+
 ## [0.4.0](https://github.com/nicokim/bostie/compare/v0.3.4...v0.4.0) (2026-12-10)
 
 
