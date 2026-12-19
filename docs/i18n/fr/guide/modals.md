@@ -30,10 +30,11 @@ Une fenêtre modale est un formulaire qui s'ouvre par-dessus le salon. Une comma
 | un choix parmi 2 à 10 | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`, la valeur ou `None` |
 | plusieurs choix parmi 1 à 10 | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | une case oui ou non | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`, un `bool` |
+| une couleur | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`, un `int` RGB, ou `None` si un sélecteur facultatif reste vide |
 
 Toutes les saisies sauf la case à cocher acceptent `required`, `True` par défaut, et `min_values=0` exige `required=False`. `text_input` accepte `style=TextInputStyle.PARAGRAPH` pour plusieurs lignes, `placeholder`, `value` pour la préremplir, `min_length` (0 à 4000) et `max_length` (1 à 4000). `file_upload` accepte `min_values` et `max_values`, jusqu'à 10 fichiers, et `file_types` comme `["image", ".pdf"]`. Les options des groupes de boutons radio et de cases à cocher sont des `ui.group_option(label, value, description=None, default=False)` ; un groupe de cases à cocher sans `max_values` permet à l'utilisateur de toutes les cocher.
 
-Les constructeurs renvoient `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict` et `ui.GroupOptionDict`. Les méthodes de lecture de `ModalContext` prennent le custom id de la saisie. Un id que la fenêtre modale ne contient pas lève `KeyError`, et lire une saisie d'un autre type, comme `ctx.text` sur une case à cocher, lève `TypeError`.
+Les constructeurs renvoient `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict`, `ui.ColorPickerDict` et `ui.GroupOptionDict`. Les méthodes de lecture de `ModalContext` prennent le custom id de la saisie. Un id que la fenêtre modale ne contient pas lève `KeyError`, et lire une saisie d'un autre type, comme `ctx.text` sur une case à cocher, lève `TypeError`.
 
 ## Mettre à jour le message qui a ouvert la fenêtre modale { #updating-the-message-that-opened-the-modal }
 

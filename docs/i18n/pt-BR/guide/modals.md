@@ -30,10 +30,11 @@ Um modal é um formulário em janela. Um comando ou um componente responde com u
 | uma escolha entre 2 e 10 | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`, o valor ou `None` |
 | várias escolhas entre 1 e 10 | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | uma caixa de sim ou não | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`, um `bool` |
+| uma cor | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`, um `int` RGB, ou `None` se um opcional ficar vazio |
 
 Toda entrada, exceto a caixa de seleção, aceita `required`, `True` por padrão, e `min_values=0` exige `required=False`. `text_input` aceita `style=TextInputStyle.PARAGRAPH` para várias linhas, `placeholder`, `value` para preenchê-la de antemão, `min_length` (de 0 a 4000) e `max_length` (de 1 a 4000). `file_upload` aceita `min_values` e `max_values`, até 10 arquivos, e `file_types` como `["image", ".pdf"]`. As opções de botões de opção e de caixas de seleção são `ui.group_option(label, value, description=None, default=False)`; um grupo de caixas de seleção sem `max_values` deixa o usuário marcar todas.
 
-Os builders retornam `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict` e `ui.GroupOptionDict`. Os leitores de `ModalContext` recebem o custom id da entrada. Um ID que o modal não tem levanta `KeyError`, e ler uma entrada de outro tipo, como `ctx.text` em uma caixa de seleção, levanta `TypeError`.
+Os builders retornam `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict`, `ui.ColorPickerDict` e `ui.GroupOptionDict`. Os leitores de `ModalContext` recebem o custom id da entrada. Um ID que o modal não tem levanta `KeyError`, e ler uma entrada de outro tipo, como `ctx.text` em uma caixa de seleção, levanta `TypeError`.
 
 ## Atualizando a mensagem que abriu o modal { #updating-the-message-that-opened-the-modal }
 

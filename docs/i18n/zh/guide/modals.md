@@ -30,10 +30,11 @@ description: "打开包含文本输入、选择菜单、文件上传、单选组
 | 从 2 到 10 项中单选 | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`，所选的值或 `None` |
 | 从 1 到 10 项中多选 | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | 一个“是或否”的复选框 | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`，一个 `bool` |
+| 一个颜色 | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`，一个 RGB `int`，可选控件留空时为 `None` |
 
 除复选框外的每种输入控件都接受 `required`，默认为 `True`，而 `min_values=0` 需要 `required=False`。`text_input` 接受 `style=TextInputStyle.PARAGRAPH` 以支持多行输入，还接受 `placeholder`、用于预先填写的 `value`、`min_length`（0 到 4000）和 `max_length`（1 到 4000）。`file_upload` 接受 `min_values` 和 `max_values`（最多 10 个文件），以及 `file_types`，例如 `["image", ".pdf"]`。单选和复选组的选项是 `ui.group_option(label, value, description=None, default=False)`；没有设置 `max_values` 的复选组允许用户勾选全部选项。
 
-这些构建器返回 `ui.ModalDict`、`ui.LabelDict`、`ui.TextInputDict`、`ui.FileUploadDict`、`ui.RadioGroupDict`、`ui.CheckboxGroupDict`、`ui.CheckboxDict` 和 `ui.GroupOptionDict`。`ModalContext` 上的读取方法接受输入控件的自定义 ID。模态框中不存在的 ID 会引发 `KeyError`，读取另一种类型的输入控件，例如在复选框上调用 `ctx.text`，会引发 `TypeError`。
+这些构建器返回 `ui.ModalDict`、`ui.LabelDict`、`ui.TextInputDict`、`ui.FileUploadDict`、`ui.RadioGroupDict`、`ui.CheckboxGroupDict`、`ui.CheckboxDict`、`ui.ColorPickerDict` 和 `ui.GroupOptionDict`。`ModalContext` 上的读取方法接受输入控件的自定义 ID。模态框中不存在的 ID 会引发 `KeyError`，读取另一种类型的输入控件，例如在复选框上调用 `ctx.text`，会引发 `TypeError`。
 
 ## 更新打开模态框的那条消息 { #updating-the-message-that-opened-the-modal }
 

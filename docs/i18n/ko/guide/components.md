@@ -22,21 +22,23 @@ description: "bostie.ui로 버튼, 선택 메뉴, Components V2 레이아웃을 
 | 빌더 | 표시하는 것 |
 |---|---|
 | `ui.text(markdown)` | Discord 마크다운을 쓸 수 있는 텍스트 |
-| `ui.section(*texts, accessory=...)` | 텍스트 1~3개와 그 옆의 버튼 또는 썸네일 |
-| `ui.thumbnail(url, description=None, spoiler=False)` | 작은 이미지. 섹션의 accessory로만 사용 |
+| `ui.section(*texts, accessory=...)` | 텍스트 1~3개와 그 옆의 버튼, 썸네일 또는 오버플로 메뉴 |
+| `ui.thumbnail(url, description=None, spoiler=False, size=None)` | 작은 이미지. 섹션의 accessory로만 사용. `size`는 `ThumbnailSize`이며 기본값은 반응형 큰 크기 |
 | `ui.media_gallery(*items)` | 이미지나 동영상 1~10개. 각각 `ui.gallery_item(url, description=None, spoiler=False)` |
 | `ui.file(filename, spoiler=False)` | 메시지와 함께 그 이름으로 업로드한 파일 |
 | `ui.separator(divider=True, spacing=1)` | 컴포넌트 사이의 여백. `spacing=2`면 넓게, `divider=False`가 아니면 구분선 포함 |
-| `ui.container(*components, accent_color=None, spoiler=False)` | 행, 텍스트, 섹션, 갤러리, 파일, 구분선을 감싸는 상자. 테두리에 색이 들어감 |
-| `ui.row(*components)` | 버튼 최대 5개, 또는 선택 메뉴 1개 |
+| `ui.container(*components, accent_color=None, spoiler=False)` | 행, 텍스트, 섹션, 갤러리, 파일, 구분선, 접이식 컴포넌트를 감싸는 상자. 테두리에 색이 들어감 |
+| `ui.collapsible(*items)` | 사용자마다 따로 펼치고 접는 `ui.collapsible_item(label, *components, description=None, expanded=False)` 1~10개. 안에 행, 텍스트, 섹션, 갤러리, 파일, 구분선을 넣음 |
+| `ui.row(*components)` | 버튼과 오버플로 메뉴를 합쳐 최대 5개, 또는 선택 메뉴 1개 |
 
-URL에 `attachment://name`을 쓰면 메시지와 함께 업로드한 파일을 표시합니다. 모든 빌더는 선택적인 숫자 컴포넌트 ID를 지정하는 `id=`를 받으며, `ui.raw(dict)`는 `ui`에 아직 빌더가 없는 컴포넌트를 그대로 넘깁니다. 항목이 너무 많거나, 라벨이 너무 길거나, 버튼이 있는 행 안에 선택 메뉴를 넣으면 만드는 시점에 `ValueError`가 발생합니다. 각 빌더는 `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict`, `ui.SelectDefaultDict` 같은 타입이 지정된 딕셔너리를 반환하고, `ui.raw`는 `ui.RawComponent`를 반환합니다. 아래의 `ballot`처럼 직접 만든 헬퍼에 이 타입으로 어노테이션을 붙이세요.
+URL에 `attachment://name`을 쓰면 메시지와 함께 업로드한 파일을 표시합니다. 모든 빌더는 선택적인 숫자 컴포넌트 ID를 지정하는 `id=`를 받으며, `ui.raw(dict)`는 `ui`에 아직 빌더가 없는 컴포넌트를 그대로 넘깁니다. 항목이 너무 많거나, 라벨이 너무 길거나, 버튼이 있는 행 안에 선택 메뉴를 넣으면 만드는 시점에 `ValueError`가 발생합니다. 각 빌더는 `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.CollapsibleDict`, `ui.CollapsibleItemDict`, `ui.OverflowMenuDict`, `ui.MenuGroupDict`, `ui.MenuItemDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict`, `ui.SelectDefaultDict` 같은 타입이 지정된 딕셔너리를 반환하고, `ui.raw`는 `ui.RawComponent`를 반환합니다. 아래의 `ballot`처럼 직접 만든 헬퍼에 이 타입으로 어노테이션을 붙이세요.
 
 ## 버튼 { #buttons }
 
 - `ui.button(label, custom_id=..., style=ButtonStyle.SECONDARY)`는 클릭되면 봇에 `custom_id`를 보냅니다. `style`은 `PRIMARY`, `SECONDARY`, `SUCCESS`, `DANGER` 중 하나입니다.
 - `ui.link_button(label, url)`은 URL을 열며, 봇에는 전달되지 않습니다.
 - `ui.premium_button(sku_id)`는 앱의 SKU를 판매하며, 봇에는 전달되지 않습니다.
+- `ui.overflow_menu(*groups)`는 항목을 최대 8개까지 여는 버튼이며, 항목은 `ui.menu_group(*items, label=None)`으로 묶습니다. `ui.menu_item(label, custom_id=...)`은 버튼처럼 커스텀 ID를 보내고, 되돌릴 수 없는 동작에는 `style=MenuActionItemStyle.DANGER`를 씁니다. `ui.menu_link(label, url)`는 URL을 엽니다. 메뉴는 `ui.row` 안이나 섹션의 accessory로 넣으며, 메시지를 Components V2로 만듭니다.
 
 버튼은 `emoji=`를 받습니다. 유니코드 이모지, Discord가 표시하는 형식으로 쓴 사용자 지정 이모지(`<:name:id>`, 애니메이션이면 `<a:name:id>`. `fmt.emoji`가 만드는 형식입니다), 또는 `Emoji`나 `PartialEmoji` 모델을 넘길 수 있습니다. `PartialEmoji.parse(text)`는 이런 문자열을 읽습니다. 버튼은 `disabled=True`도 받습니다. 라벨은 최대 80자, 커스텀 ID는 1~100자입니다.
 

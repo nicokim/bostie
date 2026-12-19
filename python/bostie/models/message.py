@@ -1,5 +1,5 @@
 import base64
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from datetime import datetime
 from typing import Any, Literal, Self, TypedDict, Unpack, override
 
@@ -34,6 +34,7 @@ from bostie.models.base import (
 )
 from bostie.models.channel import Channel, PartialChannel, ThreadMember
 from bostie.models.components import (
+    ActionRow,
     Component,
     PartialEmoji,
     UnknownComponent,
@@ -66,6 +67,7 @@ _V2_COMPONENT_TYPES = frozenset(
         ComponentType.FILE,
         ComponentType.SEPARATOR,
         ComponentType.CONTAINER,
+        ComponentType.COLLAPSIBLE,
     }
 )
 
@@ -660,7 +662,7 @@ def _flag_components(body: dict[str, Any]) -> bool:
             component.raw if isinstance(component, UnknownComponent) else component
             for component in components
         ]
-        if any(_type_of(component) in _V2_COMPONENT_TYPES for component in components):
+        if any(_needs_v2(component) for component in components):
             body["flags"] = MessageFlags.IS_COMPONENTS_V2 | (body.get("flags") or 0)
     components_v2 = bool((body.get("flags") or 0) & MessageFlags.IS_COMPONENTS_V2)
     if components_v2 and any(body.get(part) for part in _NOT_IN_V2):
@@ -700,6 +702,20 @@ def _merged_mentions(
     return AllowedMentions(
         parse=parse, roles=roles.roles, users=users.users, replied_user=replied
     )
+
+
+def _needs_v2(component: Component | Mapping[str, Any]) -> bool:
+    children: Iterable[Component | Mapping[str, Any]]
+    if isinstance(component, ActionRow):
+        children = component.components
+    elif (
+        isinstance(component, Mapping)
+        and component.get("type") == ComponentType.ACTION_ROW
+    ):
+        children = component.get("components", ())
+    else:
+        return _type_of(component) in _V2_COMPONENT_TYPES
+    return any(_type_of(child) == ComponentType.OVERFLOW_MENU for child in children)
 
 
 def _type_of(component: Component | Mapping[str, Any]) -> int | None:

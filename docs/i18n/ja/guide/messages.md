@@ -41,7 +41,7 @@ description: "埋め込み、ファイルのアップロード、投票、返信
 
 ## Components V2 { #components-v2 }
 
-`components` にレイアウトコンポーネント（`ui.text`、`ui.section`、`ui.container`、`ui.media_gallery`、`ui.file`、`ui.separator`、`ui.thumbnail`）を含むメッセージは、Components V2 のメッセージになります。bostie は `IS_COMPONENTS_V2` フラグを設定し、コンポーネントがメッセージ全体になります。このようなメッセージは `content`、`embeds`、スタンプ、投票を持てず、それらを渡すと bostie は `ValueError` を送出します。テキストは代わりに `ui.text` に入れてください。`ui.row` に入れただけのボタンとセレクトメニューは、内容を持つ従来のメッセージでも使えます。
+`components` にレイアウトコンポーネント（`ui.text`、`ui.section`、`ui.container`、`ui.media_gallery`、`ui.file`、`ui.separator`、`ui.thumbnail`、`ui.collapsible`）か、`ui.overflow_menu` を入れた `ui.row` を含むメッセージは、Components V2 のメッセージになります。bostie は `IS_COMPONENTS_V2` フラグを設定し、コンポーネントがメッセージ全体になります。このようなメッセージは `content`、`embeds`、スタンプ、投票を持てず、それらを渡すと bostie は `ValueError` を送出します。テキストは代わりに `ui.text` に入れてください。`ui.row` に入れただけのボタンとセレクトメニューは、内容を持つ従来のメッセージでも使えます。
 
 ## 返信 { #replies }
 

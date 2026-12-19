@@ -41,7 +41,7 @@ Eine Bearbeitung nimmt die Teile als Schlüsselwortargumente, dazu `attachments`
 
 ## Components V2 { #components-v2 }
 
-Eine Nachricht, deren `components` eine Layout-Komponente enthalten (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator` oder `ui.thumbnail`), ist eine Components-V2-Nachricht: bostie setzt das Flag `IS_COMPONENTS_V2`, und die Komponenten sind die gesamte Nachricht. Eine solche Nachricht kann weder `content` noch `embeds`, Sticker oder eine Umfrage haben, und bostie löst `ValueError` aus, wenn du sie übergibst; schreib den Text stattdessen in `ui.text`. Buttons und Auswahlmenüs allein in `ui.row` funktionieren auch in klassischen Nachrichten mit Inhalt.
+Eine Nachricht, deren `components` eine Layout-Komponente enthalten (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator`, `ui.thumbnail` oder `ui.collapsible`) oder eine `ui.row` mit einem `ui.overflow_menu`, ist eine Components-V2-Nachricht: bostie setzt das Flag `IS_COMPONENTS_V2`, und die Komponenten sind die gesamte Nachricht. Eine solche Nachricht kann weder `content` noch `embeds`, Sticker oder eine Umfrage haben, und bostie löst `ValueError` aus, wenn du sie übergibst; schreib den Text stattdessen in `ui.text`. Buttons und Auswahlmenüs allein in `ui.row` funktionieren auch in klassischen Nachrichten mit Inhalt.
 
 ## Antworten { #replies }
 

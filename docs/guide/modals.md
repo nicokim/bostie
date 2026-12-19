@@ -29,10 +29,11 @@ A modal is a popup form. A command or a component answers with one, and the user
 | one choice of 2 to 10 | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`, the value or `None` |
 | several choices of 1 to 10 | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | one yes or no box | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`, a `bool` |
+| a color | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`, an RGB `int`, or `None` if an optional one is empty |
 
 Every input but the checkbox takes `required`, `True` by default, and `min_values=0` needs `required=False`. `text_input` takes `style=TextInputStyle.PARAGRAPH` for several lines, `placeholder`, `value` to fill it in beforehand, `min_length` (0 to 4000) and `max_length` (1 to 4000). `file_upload` takes `min_values` and `max_values`, up to 10 files, and `file_types` such as `["image", ".pdf"]`. Radio and checkbox options are `ui.group_option(label, value, description=None, default=False)`; a checkbox group without `max_values` lets the user tick them all.
 
-The builders return `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict` and `ui.GroupOptionDict`. The readers on `ModalContext` take the custom id of the input. An id the modal does not have raises `KeyError`, and reading an input of another kind, such as `ctx.text` on a checkbox, raises `TypeError`.
+The builders return `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict`, `ui.ColorPickerDict` and `ui.GroupOptionDict`. The readers on `ModalContext` take the custom id of the input. An id the modal does not have raises `KeyError`, and reading an input of another kind, such as `ctx.text` on a checkbox, raises `TypeError`.
 
 ## Updating the message that opened the modal
 

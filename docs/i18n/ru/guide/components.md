@@ -22,21 +22,23 @@ description: "Кнопки, меню выбора и разметка Components
 | Конструктор | Что показывает |
 |---|---|
 | `ui.text(markdown)` | текст с разметкой Markdown Discord |
-| `ui.section(*texts, accessory=...)` | от одного до трёх текстов с кнопкой или миниатюрой рядом |
-| `ui.thumbnail(url, description=None, spoiler=False)` | небольшое изображение, только как дополнение раздела |
+| `ui.section(*texts, accessory=...)` | от одного до трёх текстов с кнопкой, миниатюрой или меню действий рядом |
+| `ui.thumbnail(url, description=None, spoiler=False, size=None)` | небольшое изображение, только как дополнение раздела; `size` — это `ThumbnailSize`, по умолчанию большой адаптивный |
 | `ui.media_gallery(*items)` | от одного до десяти изображений или видео, каждое — `ui.gallery_item(url, description=None, spoiler=False)` |
 | `ui.file(filename, spoiler=False)` | файл, загруженный вместе с сообщением под этим именем |
 | `ui.separator(divider=True, spacing=1)` | отступ между компонентами, `spacing=2` — большой, с линией, если не указано `divider=False` |
-| `ui.container(*components, accent_color=None, spoiler=False)` | рамка с цветным краем вокруг строк, текстов, разделов, галерей, файлов и разделителей |
-| `ui.row(*components)` | до пяти кнопок или одно меню выбора |
+| `ui.container(*components, accent_color=None, spoiler=False)` | рамка с цветным краем вокруг строк, текстов, разделов, галерей, файлов, разделителей и сворачиваемых блоков |
+| `ui.collapsible(*items)` | от одного до десяти `ui.collapsible_item(label, *components, description=None, expanded=False)`, которые каждый пользователь сам раскрывает и сворачивает, со строками, текстами, разделами, галереями, файлами и разделителями внутри |
+| `ui.row(*components)` | до пяти кнопок и меню действий вместе или одно меню выбора |
 
-URL может быть `attachment://name`, чтобы показать файл, загруженный вместе с сообщением. Каждый конструктор принимает `id=` для необязательного числового ID компонента, а `ui.raw(dict)` передаёт без изменений компонент, для которого в `ui` ещё нет конструктора. Слишком много элементов, слишком длинная подпись или меню выбора в строке с кнопками вызывают `ValueError` при построении. Каждый конструктор возвращает типизированный словарь, например `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict` и `ui.SelectDefaultDict`, а `ui.raw` возвращает `ui.RawComponent`; аннотируйте ими свои вспомогательные функции, как это делает `ballot` ниже.
+URL может быть `attachment://name`, чтобы показать файл, загруженный вместе с сообщением. Каждый конструктор принимает `id=` для необязательного числового ID компонента, а `ui.raw(dict)` передаёт без изменений компонент, для которого в `ui` ещё нет конструктора. Слишком много элементов, слишком длинная подпись или меню выбора в строке с кнопками вызывают `ValueError` при построении. Каждый конструктор возвращает типизированный словарь, например `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.CollapsibleDict`, `ui.CollapsibleItemDict`, `ui.OverflowMenuDict`, `ui.MenuGroupDict`, `ui.MenuItemDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict` и `ui.SelectDefaultDict`, а `ui.raw` возвращает `ui.RawComponent`; аннотируйте ими свои вспомогательные функции, как это делает `ballot` ниже.
 
 ## Кнопки { #buttons }
 
 - `ui.button(label, custom_id=..., style=ButtonStyle.SECONDARY)` при нажатии отправляет боту `custom_id`. `style` — это `PRIMARY`, `SECONDARY`, `SUCCESS` или `DANGER`.
 - `ui.link_button(label, url)` открывает URL и никогда не доходит до бота.
 - `ui.premium_button(sku_id)` предлагает купить SKU приложения и никогда не доходит до бота.
+- `ui.overflow_menu(*groups)` — кнопка, которая открывает до восьми пунктов, сгруппированных через `ui.menu_group(*items, label=None)`. `ui.menu_item(label, custom_id=...)` отправляет свой custom id, как кнопка, а `style=MenuActionItemStyle.DANGER` отмечает необратимое действие; `ui.menu_link(label, url)` открывает URL. Меню ставится в `ui.row` или как дополнение раздела и делает сообщение сообщением Components V2.
 
 Кнопки принимают `emoji=`: эмодзи Unicode, собственный эмодзи в том виде, как его показывает Discord (`<:name:id>` или `<a:name:id>` для анимированного, как его делает `fmt.emoji`), или модель `Emoji` либо `PartialEmoji`. `PartialEmoji.parse(text)` читает такую строку. Кнопки также принимают `disabled=True`. Подпись — не длиннее 80 символов, custom id — от 1 до 100.
 

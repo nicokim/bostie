@@ -63,6 +63,16 @@
             "voice"
           ]
         }
+      },
+      {
+        "type": 18,
+        "id": 12,
+        "component": {
+          "type": 28,
+          "id": 13,
+          "custom_id": "accent",
+          "value": 5763719
+        }
       }
     ],
     "resolved": {

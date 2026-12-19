@@ -40,7 +40,7 @@ An edit takes the parts by keyword, plus `attachments`. A part you leave out sta
 
 ## Components V2
 
-A message whose `components` include a layout component (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator` or `ui.thumbnail`) is a Components V2 message: bostie sets the `IS_COMPONENTS_V2` flag and the components are the whole message. Such a message cannot have `content`, `embeds`, stickers or a poll, and bostie raises `ValueError` when you pass them; put the text in `ui.text` instead. Buttons and selects in `ui.row` alone work in classic messages with content too.
+A message whose `components` include a layout component (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator`, `ui.thumbnail` or `ui.collapsible`), or a `ui.row` with a `ui.overflow_menu`, is a Components V2 message: bostie sets the `IS_COMPONENTS_V2` flag and the components are the whole message. Such a message cannot have `content`, `embeds`, stickers or a poll, and bostie raises `ValueError` when you pass them; put the text in `ui.text` instead. Buttons and selects in `ui.row` alone work in classic messages with content too.
 
 ## Replies
 

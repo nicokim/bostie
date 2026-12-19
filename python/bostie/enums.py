@@ -187,6 +187,10 @@ class ComponentType(DiscordIntEnum):
     RADIO_GROUP = 21
     CHECKBOX_GROUP = 22
     CHECKBOX = 23
+    COLLAPSIBLE = 24
+    OVERFLOW_MENU = 25
+    MENU_ACTION_ITEM = 26
+    COLOR_PICKER = 28
 
 
 class OverwriteType(DiscordIntEnum):
@@ -627,6 +631,20 @@ class ButtonStyle(DiscordIntEnum):
 class TextInputStyle(DiscordIntEnum):
     SHORT = 1
     PARAGRAPH = 2
+
+
+class MenuActionItemStyle(DiscordIntEnum):
+    DEFAULT = 1
+    DANGER = 2
+    LINK = 3
+
+
+class ThumbnailSize(DiscordIntEnum):
+    LARGE_RESPONSIVE = 0
+    LARGE = 1
+    MEDIUM_RESPONSIVE = 2
+    MEDIUM = 3
+    SMALL = 4
 
 
 class OptionType(DiscordIntEnum):
