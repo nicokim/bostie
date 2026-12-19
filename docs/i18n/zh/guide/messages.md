@@ -41,7 +41,7 @@ description: "用同一套部件构建 Discord 消息：嵌入内容、文件上
 
 ## Components V2 { #components-v2 }
 
-如果消息的 `components` 中含有布局组件（`ui.text`、`ui.section`、`ui.container`、`ui.media_gallery`、`ui.file`、`ui.separator` 或 `ui.thumbnail`），它就是一条 Components V2 消息：bostie 会设置 `IS_COMPONENTS_V2` 标志，组件构成整条消息。这样的消息不能带有 `content`、`embeds`、贴纸或投票，传入它们时 bostie 会引发 `ValueError`；请把文字放进 `ui.text`。仅在 `ui.row` 中放按钮和选择菜单，则同样可用于带文字内容的经典消息。
+如果消息的 `components` 中含有布局组件（`ui.text`、`ui.section`、`ui.container`、`ui.media_gallery`、`ui.file`、`ui.separator`、`ui.thumbnail` 或 `ui.collapsible`），或含有带 `ui.overflow_menu` 的 `ui.row`，它就是一条 Components V2 消息：bostie 会设置 `IS_COMPONENTS_V2` 标志，组件构成整条消息。这样的消息不能带有 `content`、`embeds`、贴纸或投票，传入它们时 bostie 会引发 `ValueError`；请把文字放进 `ui.text`。仅在 `ui.row` 中放按钮和选择菜单，则同样可用于带文字内容的经典消息。
 
 ## 回复 { #replies }
 

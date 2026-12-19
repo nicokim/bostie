@@ -46,6 +46,7 @@ from bostie.models import (
     Role,
     StringSelectData,
     SubmittedCheckbox,
+    SubmittedColorPicker,
     SubmittedFileUpload,
     SubmittedIds,
     SubmittedInput,
@@ -703,6 +704,10 @@ class ModalContext(_UpdatingContext[ModalSubmitInteraction]):
     def checked(self, custom_id: str) -> bool:
         """Whether the checkbox `custom_id` is ticked."""
         return self._submitted(custom_id, SubmittedCheckbox).value
+
+    def color(self, custom_id: str) -> int | None:
+        """The RGB color picked in `custom_id`, or None if an optional one is empty."""
+        return self._submitted(custom_id, SubmittedColorPicker).value
 
     def _submitted[S: SubmittedInput](self, custom_id: str, kind: type[S]) -> S:
         for component in self.interaction.data.components:

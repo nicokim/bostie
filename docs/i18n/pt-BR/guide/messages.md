@@ -41,7 +41,7 @@ Uma edição aceita as partes por palavra-chave, além de `attachments`. Uma par
 
 ## Components V2 { #components-v2 }
 
-Uma mensagem cujos `components` incluem um componente de layout (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator` ou `ui.thumbnail`) é uma mensagem Components V2: o bostie define a flag `IS_COMPONENTS_V2` e os componentes são a mensagem inteira. Uma mensagem assim não pode ter `content`, `embeds`, figurinhas nem enquete, e o bostie levanta `ValueError` quando você os passa; coloque o texto em `ui.text`. Botões e menus de seleção sozinhos em `ui.row` também funcionam em mensagens clássicas com conteúdo.
+Uma mensagem cujos `components` incluem um componente de layout (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator`, `ui.thumbnail` ou `ui.collapsible`), ou uma `ui.row` com um `ui.overflow_menu`, é uma mensagem Components V2: o bostie define a flag `IS_COMPONENTS_V2` e os componentes são a mensagem inteira. Uma mensagem assim não pode ter `content`, `embeds`, figurinhas nem enquete, e o bostie levanta `ValueError` quando você os passa; coloque o texto em `ui.text`. Botões e menus de seleção sozinhos em `ui.row` também funcionam em mensagens clássicas com conteúdo.
 
 ## Respostas { #replies }
 

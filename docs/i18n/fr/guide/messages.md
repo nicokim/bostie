@@ -41,7 +41,7 @@ Une modification prend les parties par mot-clé, plus `attachments`. Une partie 
 
 ## Components V2 { #components-v2 }
 
-Un message dont les `components` contiennent un composant de mise en page (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator` ou `ui.thumbnail`) est un message Components V2 : bostie active le flag `IS_COMPONENTS_V2` et les composants forment le message entier. Un tel message ne peut avoir ni `content`, ni `embeds`, ni autocollants, ni sondage, et bostie lève `ValueError` si vous les passez ; mettez plutôt le texte dans `ui.text`. Les boutons et menus de sélection placés seuls dans `ui.row` fonctionnent aussi dans les messages classiques avec du contenu.
+Un message dont les `components` contiennent un composant de mise en page (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator`, `ui.thumbnail` ou `ui.collapsible`), ou une `ui.row` avec un `ui.overflow_menu`, est un message Components V2 : bostie active le flag `IS_COMPONENTS_V2` et les composants forment le message entier. Un tel message ne peut avoir ni `content`, ni `embeds`, ni autocollants, ni sondage, et bostie lève `ValueError` si vous les passez ; mettez plutôt le texte dans `ui.text`. Les boutons et menus de sélection placés seuls dans `ui.row` fonctionnent aussi dans les messages classiques avec du contenu.
 
 ## Réponses { #replies }
 

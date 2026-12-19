@@ -9,6 +9,8 @@ from bostie.enums import (
     ChannelType,
     ComponentType,
     ContentScanMetadataFlags,
+    MenuActionItemStyle,
+    ThumbnailSize,
     UnfurledMediaItemFlags,
 )
 from bostie.models.base import (
@@ -174,6 +176,7 @@ class Thumbnail(_Component, kw_only=True, tag=ComponentType.THUMBNAIL.value):
     media: UnfurledMediaItem
     description: str | None = None
     spoiler: bool | None = None
+    size: ThumbnailSize | None = None
 
 
 class MediaGalleryItem(Builder, kw_only=True):
@@ -210,6 +213,50 @@ class Container(_Component, kw_only=True, tag=ComponentType.CONTAINER.value):
         return decode_components(self._components)
 
 
+class CollapsibleItem(Builder, kw_only=True):
+    """One labelled part of a collapsible, with the components it shows when open."""
+
+    label: str
+    _components: tuple[msgspec.Raw, ...] = msgspec.field(name="components")
+    description: str | None = None
+    expanded: bool | None = None
+
+    @property
+    def components(self) -> "tuple[Component, ...]":
+        return decode_components(self._components)
+
+
+class Collapsible(_Component, kw_only=True, tag=ComponentType.COLLAPSIBLE.value):
+    """Items each user opens and closes on their own client."""
+
+    items: tuple[CollapsibleItem, ...]
+
+
+class MenuActionItem(
+    _Component, kw_only=True, tag=ComponentType.MENU_ACTION_ITEM.value
+):
+    """One action of an overflow menu: a `custom_id` sent to the bot, or a `url`."""
+
+    label: str
+    style: MenuActionItemStyle | None = None
+    custom_id: str | None = None
+    description: str | None = None
+    url: str | None = None
+    emoji: PartialEmoji | None = None
+    disabled: bool | None = None
+
+
+class OverflowMenuGroup(Builder, kw_only=True):
+    components: tuple[MenuActionItem, ...]
+    label: str | None = None
+
+
+class OverflowMenu(_Component, kw_only=True, tag=ComponentType.OVERFLOW_MENU.value):
+    """A button that opens grouped menu action items."""
+
+    groups: tuple[OverflowMenuGroup, ...]
+
+
 class UnknownComponent(msgspec.Struct, kw_only=True, frozen=True, gc=False):
     """A component bostie cannot model; `raw` is sent back unchanged."""
 
@@ -232,6 +279,9 @@ type KnownComponent = (
     | FileComponent
     | Separator
     | Container
+    | Collapsible
+    | OverflowMenu
+    | MenuActionItem
 )
 type Component = KnownComponent | UnknownComponent
 
@@ -332,6 +382,12 @@ class SubmittedCheckbox(SubmittedInput, kw_only=True, tag=ComponentType.CHECKBOX
     value: bool
 
 
+class SubmittedColorPicker(
+    SubmittedInput, kw_only=True, tag=ComponentType.COLOR_PICKER.value
+):
+    value: int | None
+
+
 type KnownSubmitted = (
     SubmittedTextDisplay
     | SubmittedLabel
@@ -345,6 +401,7 @@ type KnownSubmitted = (
     | SubmittedRadioGroup
     | SubmittedCheckboxGroup
     | SubmittedCheckbox
+    | SubmittedColorPicker
 )
 type SubmittedComponent = KnownSubmitted | UnknownComponent
 

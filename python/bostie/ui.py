@@ -5,7 +5,14 @@ import msgspec
 
 from bostie._util import partial_emoji
 from bostie.custom_id import _MAX_CUSTOM_ID, ComponentRoute
-from bostie.enums import ButtonStyle, ChannelType, ComponentType, TextInputStyle
+from bostie.enums import (
+    ButtonStyle,
+    ChannelType,
+    ComponentType,
+    MenuActionItemStyle,
+    TextInputStyle,
+    ThumbnailSize,
+)
 from bostie.models.components import AnyEmoji, SelectDefaultType
 
 __all__ = [
@@ -13,6 +20,9 @@ __all__ = [
     "ButtonStyle",
     "CheckboxDict",
     "CheckboxGroupDict",
+    "CollapsibleDict",
+    "CollapsibleItemDict",
+    "ColorPickerDict",
     "ContainerDict",
     "EntitySelectDict",
     "FileDict",
@@ -21,7 +31,11 @@ __all__ = [
     "GroupOptionDict",
     "LabelDict",
     "MediaGalleryDict",
+    "MenuActionItemStyle",
+    "MenuGroupDict",
+    "MenuItemDict",
     "ModalDict",
+    "OverflowMenuDict",
     "RadioGroupDict",
     "RawComponent",
     "RowDict",
@@ -34,10 +48,14 @@ __all__ = [
     "TextInputDict",
     "TextInputStyle",
     "ThumbnailDict",
+    "ThumbnailSize",
     "button",
     "channel_select",
     "checkbox",
     "checkbox_group",
+    "collapsible",
+    "collapsible_item",
+    "color_picker",
     "container",
     "file",
     "file_upload",
@@ -47,7 +65,11 @@ __all__ = [
     "link_button",
     "media_gallery",
     "mentionable_select",
+    "menu_group",
+    "menu_item",
+    "menu_link",
     "modal",
+    "overflow_menu",
     "pager",
     "premium_button",
     "radio_group",
@@ -82,6 +104,9 @@ _MAX_INPUT_PLACEHOLDER = 100
 _MAX_UPLOADS = 10
 _MAX_FILE_TYPES = 10
 _MAX_GROUP_OPTIONS = 10
+_MAX_MENU_ITEMS = 8
+_MAX_COLLAPSIBLE_ITEMS = 10
+_MAX_COLOR = 0xFFFFFF
 _SELECT_TYPES = frozenset(
     {
         ComponentType.STRING_SELECT,
@@ -96,6 +121,7 @@ RawComponent = NewType("RawComponent", dict[str, Any])
 type InteractiveStyle = Literal[
     ButtonStyle.PRIMARY, ButtonStyle.SECONDARY, ButtonStyle.SUCCESS, ButtonStyle.DANGER
 ]
+type MenuItemStyle = Literal[MenuActionItemStyle.DEFAULT, MenuActionItemStyle.DANGER]
 type _EntitySelectType = Literal[
     ComponentType.USER_SELECT,
     ComponentType.ROLE_SELECT,
@@ -154,7 +180,32 @@ class EntitySelectDict(TypedDict):
     disabled: bool
 
 
-type _RowChild = ButtonDict | StringSelectDict | EntitySelectDict | RawComponent
+class MenuItemDict(TypedDict):
+    type: Literal[ComponentType.MENU_ACTION_ITEM]
+    id: NotRequired[int]
+    label: str
+    style: MenuActionItemStyle
+    custom_id: NotRequired[str]
+    url: NotRequired[str]
+    description: NotRequired[str]
+    emoji: NotRequired[Mapping[str, Any]]
+    disabled: bool
+
+
+class MenuGroupDict(TypedDict):
+    label: NotRequired[str]
+    components: list[MenuItemDict]
+
+
+class OverflowMenuDict(TypedDict):
+    type: Literal[ComponentType.OVERFLOW_MENU]
+    id: NotRequired[int]
+    groups: list[MenuGroupDict]
+
+
+type _RowChild = (
+    ButtonDict | StringSelectDict | EntitySelectDict | OverflowMenuDict | RawComponent
+)
 
 
 class RowDict(TypedDict):
@@ -175,13 +226,14 @@ class ThumbnailDict(TypedDict):
     media: dict[str, str]
     description: NotRequired[str]
     spoiler: bool
+    size: NotRequired[ThumbnailSize]
 
 
 class SectionDict(TypedDict):
     type: Literal[ComponentType.SECTION]
     id: NotRequired[int]
     components: list[TextDict | RawComponent]
-    accessory: ButtonDict | ThumbnailDict | RawComponent
+    accessory: ButtonDict | ThumbnailDict | OverflowMenuDict | RawComponent
 
 
 class GalleryItemDict(TypedDict):
@@ -210,7 +262,7 @@ class SeparatorDict(TypedDict):
     spacing: Literal[1, 2]
 
 
-type _ContainerChild = (
+type _CollapsibleChild = (
     RowDict
     | TextDict
     | SectionDict
@@ -219,6 +271,22 @@ type _ContainerChild = (
     | SeparatorDict
     | RawComponent
 )
+
+
+class CollapsibleItemDict(TypedDict):
+    label: str
+    description: NotRequired[str]
+    expanded: bool
+    components: list[_CollapsibleChild]
+
+
+class CollapsibleDict(TypedDict):
+    type: Literal[ComponentType.COLLAPSIBLE]
+    id: NotRequired[int]
+    items: list[CollapsibleItemDict]
+
+
+type _ContainerChild = _CollapsibleChild | CollapsibleDict
 
 
 class ContainerDict(TypedDict):
@@ -283,6 +351,14 @@ class CheckboxDict(TypedDict):
     default: bool
 
 
+class ColorPickerDict(TypedDict):
+    type: Literal[ComponentType.COLOR_PICKER]
+    id: NotRequired[int]
+    custom_id: str
+    required: bool
+    default: NotRequired[int]
+
+
 type _LabelChild = (
     TextInputDict
     | StringSelectDict
@@ -291,6 +367,7 @@ type _LabelChild = (
     | RadioGroupDict
     | CheckboxGroupDict
     | CheckboxDict
+    | ColorPickerDict
     | RawComponent
 )
 
@@ -318,7 +395,7 @@ def raw(component: Mapping[str, Any]) -> RawComponent:
 
 
 def row(*components: _RowChild, id: int | None = None) -> RowDict:
-    """An action row holding up to five buttons or one select menu."""
+    """An action row holding up to five buttons and overflow menus, or one select."""
     selects = [child for child in components if child.get("type") in _SELECT_TYPES]
     if selects and len(components) > 1:
         raise ValueError("a row holds one select menu and nothing else")
@@ -573,10 +650,10 @@ def text(content: str, *, id: int | None = None) -> TextDict:
 
 def section(
     *texts: TextDict | RawComponent,
-    accessory: ButtonDict | ThumbnailDict | RawComponent,
+    accessory: ButtonDict | ThumbnailDict | OverflowMenuDict | RawComponent,
     id: int | None = None,
 ) -> SectionDict:
-    """One to three `text` components with a `button` or `thumbnail` beside them."""
+    """One to three `text` components with a button, thumbnail or menu beside them."""
     _count("a section", texts, 1, _MAX_SECTION_TEXTS)
     section: SectionDict = {
         "type": ComponentType.SECTION,
@@ -591,6 +668,7 @@ def thumbnail(
     *,
     description: str | None = None,
     spoiler: bool = False,
+    size: ThumbnailSize | None = None,
     id: int | None = None,
 ) -> ThumbnailDict:
     """A small image for a `section`; `url` may be `attachment://<filename>`."""
@@ -602,6 +680,7 @@ def thumbnail(
     return _with(
         thumbnail,
         description=_short("description", description, _MAX_ALT_TEXT),
+        size=size,
         id=id,
     )
 
@@ -661,6 +740,100 @@ def container(
         "spoiler": spoiler,
     }
     return _with(container, accent_color=accent_color, id=id)
+
+
+def overflow_menu(*groups: MenuGroupDict, id: int | None = None) -> OverflowMenuDict:
+    """A button that opens `menu_group`s holding eight items in all."""
+    items = [item for group in groups for item in group["components"]]
+    _count("an overflow menu", items, 1, _MAX_MENU_ITEMS)
+    menu: OverflowMenuDict = {
+        "type": ComponentType.OVERFLOW_MENU,
+        "groups": list(groups),
+    }
+    return _with(menu, id=id)
+
+
+def menu_group(*items: MenuItemDict, label: str | None = None) -> MenuGroupDict:
+    """`menu_item`s and `menu_link`s of an `overflow_menu`, under `label` if given."""
+    _count("a menu group", items, 1, _MAX_MENU_ITEMS)
+    group: MenuGroupDict = {"components": list(items)}
+    return _with(group, label=_short("label", label, _MAX_BUTTON_LABEL))
+
+
+def menu_item(
+    label: str,
+    *,
+    custom_id: str,
+    style: MenuItemStyle = MenuActionItemStyle.DEFAULT,
+    description: str | None = None,
+    emoji: AnyEmoji | None = None,
+    disabled: bool = False,
+    id: int | None = None,
+) -> MenuItemDict:
+    """A menu entry that sends `custom_id` to the bot, like a button."""
+    item: MenuItemDict = {
+        "type": ComponentType.MENU_ACTION_ITEM,
+        "label": _short("label", label, _MAX_BUTTON_LABEL),
+        "style": style,
+        "custom_id": _checked(custom_id),
+        "disabled": disabled,
+    }
+    return _with(
+        item,
+        description=_short("description", description, _MAX_OPTION_TEXT),
+        emoji=None if emoji is None else _emoji(emoji),
+        id=id,
+    )
+
+
+def menu_link(
+    label: str,
+    url: str,
+    *,
+    description: str | None = None,
+    emoji: AnyEmoji | None = None,
+    disabled: bool = False,
+    id: int | None = None,
+) -> MenuItemDict:
+    """A menu entry that opens `url` and never reaches the bot."""
+    item: MenuItemDict = {
+        "type": ComponentType.MENU_ACTION_ITEM,
+        "label": _short("label", label, _MAX_BUTTON_LABEL),
+        "style": MenuActionItemStyle.LINK,
+        "url": _short("url", url, _MAX_URL),
+        "disabled": disabled,
+    }
+    return _with(
+        item,
+        description=_short("description", description, _MAX_OPTION_TEXT),
+        emoji=None if emoji is None else _emoji(emoji),
+        id=id,
+    )
+
+
+def collapsible(*items: CollapsibleItemDict, id: int | None = None) -> CollapsibleDict:
+    """One to ten `collapsible_item`s that each user opens and closes on their own."""
+    _count("a collapsible", items, 1, _MAX_COLLAPSIBLE_ITEMS)
+    collapsible: CollapsibleDict = {
+        "type": ComponentType.COLLAPSIBLE,
+        "items": list(items),
+    }
+    return _with(collapsible, id=id)
+
+
+def collapsible_item(
+    label: str,
+    *components: _CollapsibleChild,
+    description: str | None = None,
+    expanded: bool = False,
+) -> CollapsibleItemDict:
+    """A `label` that shows `components` while open; plain text, no markdown."""
+    item: CollapsibleItemDict = {
+        "label": _short("label", label, _MAX_OPTION_TEXT),
+        "expanded": expanded,
+        "components": list(components),
+    }
+    return _with(item, description=_short("description", description, _MAX_OPTION_TEXT))
 
 
 def modal(custom_id: str, title: str, *components: _ModalChild) -> ModalDict:
@@ -821,6 +994,24 @@ def checkbox(
         "default": default,
     }
     return _with(box, id=id)
+
+
+def color_picker(
+    custom_id: str,
+    *,
+    default: int | None = None,
+    required: bool = True,
+    id: int | None = None,
+) -> ColorPickerDict:
+    """A color chooser in a `label`; `default` is an RGB integer such as 0x5865F2."""
+    if default is not None:
+        _within("default", default, 0, _MAX_COLOR)
+    picker: ColorPickerDict = {
+        "type": ComponentType.COLOR_PICKER,
+        "custom_id": _checked(custom_id),
+        "required": required,
+    }
+    return _with(picker, default=default, id=id)
 
 
 def _entity_select(

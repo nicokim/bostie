@@ -41,7 +41,7 @@ description: "Сообщения Discord из одного набора част
 
 ## Components V2 { #components-v2 }
 
-Сообщение, в `components` которого есть компонент разметки (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator` или `ui.thumbnail`), — это сообщение Components V2: bostie ставит флаг `IS_COMPONENTS_V2`, и компоненты составляют всё сообщение. У такого сообщения не может быть `content`, `embeds`, стикеров или опроса, и bostie вызывает `ValueError`, если вы их передаёте; поместите текст в `ui.text`. Кнопки и меню выбора, находящиеся только в `ui.row`, работают и в классических сообщениях с содержимым.
+Сообщение, в `components` которого есть компонент разметки (`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator`, `ui.thumbnail` или `ui.collapsible`) либо `ui.row` с `ui.overflow_menu`, — это сообщение Components V2: bostie ставит флаг `IS_COMPONENTS_V2`, и компоненты составляют всё сообщение. У такого сообщения не может быть `content`, `embeds`, стикеров или опроса, и bostie вызывает `ValueError`, если вы их передаёте; поместите текст в `ui.text`. Кнопки и меню выбора, находящиеся только в `ui.row`, работают и в классических сообщениях с содержимым.
 
 ## Ответы { #replies }
 

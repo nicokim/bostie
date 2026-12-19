@@ -30,10 +30,11 @@ Ein Modal ist ein Popup-Formular. Ein Befehl oder eine Komponente antwortet mit 
 | eine Wahl aus 2 bis 10 | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`, der Wert oder `None` |
 | mehrere Wahlen aus 1 bis 10 | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | ein Ja-oder-Nein-Kästchen | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`, ein `bool` |
+| eine Farbe | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`, ein RGB-`int`, oder `None`, wenn eine optionale leer bleibt |
 
 Jede Eingabe außer der Checkbox nimmt `required`, standardmäßig `True`, und `min_values=0` erfordert `required=False`. `text_input` nimmt `style=TextInputStyle.PARAGRAPH` für mehrere Zeilen, `placeholder`, `value` zum Vorausfüllen, `min_length` (0 bis 4000) und `max_length` (1 bis 4000). `file_upload` nimmt `min_values` und `max_values`, bis zu 10 Dateien, und `file_types` wie `["image", ".pdf"]`. Optionen für Radio-Buttons und Checkboxen sind `ui.group_option(label, value, description=None, default=False)`; eine Checkbox-Gruppe ohne `max_values` lässt den Benutzer alle ankreuzen.
 
-Die Builder geben `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict` und `ui.GroupOptionDict` zurück. Die Lesemethoden an `ModalContext` nehmen die Custom-ID der Eingabe. Eine ID, die das Modal nicht hat, löst `KeyError` aus, und das Lesen einer Eingabe anderer Art, etwa `ctx.text` bei einer Checkbox, löst `TypeError` aus.
+Die Builder geben `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict`, `ui.ColorPickerDict` und `ui.GroupOptionDict` zurück. Die Lesemethoden an `ModalContext` nehmen die Custom-ID der Eingabe. Eine ID, die das Modal nicht hat, löst `KeyError` aus, und das Lesen einer Eingabe anderer Art, etwa `ctx.text` bei einer Checkbox, löst `TypeError` aus.
 
 ## Die Nachricht aktualisieren, die das Modal geöffnet hat { #updating-the-message-that-opened-the-modal }
 

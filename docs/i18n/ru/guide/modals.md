@@ -30,10 +30,11 @@ description: "Модальные окна Discord с текстовыми пол
 | один выбор из 2–10 | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`, значение или `None` |
 | несколько выборов из 1–10 | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | один флажок «да или нет» | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`, `bool` |
+| цвет | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`, RGB `int` или `None`, если необязательное поле осталось пустым |
 
 Каждое поле ввода, кроме флажка, принимает `required`, по умолчанию `True`, а `min_values=0` требует `required=False`. `text_input` принимает `style=TextInputStyle.PARAGRAPH` для нескольких строк, `placeholder`, `value` для заранее заполненного значения, `min_length` (от 0 до 4000) и `max_length` (от 1 до 4000). `file_upload` принимает `min_values` и `max_values`, до 10 файлов, и `file_types`, например `["image", ".pdf"]`. Варианты радиокнопок и флажков — это `ui.group_option(label, value, description=None, default=False)`; группа флажков без `max_values` позволяет пользователю отметить все.
 
-Конструкторы возвращают `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict` и `ui.GroupOptionDict`. Методы чтения в `ModalContext` принимают custom id поля ввода. ID, которого нет в модальном окне, вызывает `KeyError`, а чтение поля другого вида, например `ctx.text` для флажка, вызывает `TypeError`.
+Конструкторы возвращают `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict`, `ui.ColorPickerDict` и `ui.GroupOptionDict`. Методы чтения в `ModalContext` принимают custom id поля ввода. ID, которого нет в модальном окне, вызывает `KeyError`, а чтение поля другого вида, например `ctx.text` для флажка, вызывает `TypeError`.
 
 ## Изменение сообщения, которое открыло модальное окно { #updating-the-message-that-opened-the-modal }
 

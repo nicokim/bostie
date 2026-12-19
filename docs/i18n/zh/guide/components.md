@@ -22,21 +22,23 @@ description: "用 bostie.ui 构建按钮、选择菜单和 Components V2 布局�
 | 构建器 | 显示内容 |
 |---|---|
 | `ui.text(markdown)` | 文本，支持 Discord 的 Markdown |
-| `ui.section(*texts, accessory=...)` | 一到三段文本，旁边配一个按钮或缩略图 |
-| `ui.thumbnail(url, description=None, spoiler=False)` | 一张小图，只能作为 section 的附属组件 |
+| `ui.section(*texts, accessory=...)` | 一到三段文本，旁边配一个按钮、缩略图或溢出菜单 |
+| `ui.thumbnail(url, description=None, spoiler=False, size=None)` | 一张小图，只能作为 section 的附属组件；`size` 是 `ThumbnailSize`，默认为自适应大尺寸 |
 | `ui.media_gallery(*items)` | 一到十张图片或视频，每项是一个 `ui.gallery_item(url, description=None, spoiler=False)` |
 | `ui.file(filename, spoiler=False)` | 随消息以该文件名上传的文件 |
 | `ui.separator(divider=True, spacing=1)` | 组件之间的间距，`spacing=2` 为大间距，除非 `divider=False`，否则带一条分隔线 |
-| `ui.container(*components, accent_color=None, spoiler=False)` | 包裹行、文本、section、图库、文件和分隔线的方框，带一条彩色边 |
-| `ui.row(*components)` | 最多五个按钮，或一个选择菜单 |
+| `ui.container(*components, accent_color=None, spoiler=False)` | 包裹行、文本、section、图库、文件、分隔线和折叠组件的方框，带一条彩色边 |
+| `ui.collapsible(*items)` | 一到十个 `ui.collapsible_item(label, *components, description=None, expanded=False)`，每个用户各自展开和收起，里面可以放行、文本、section、图库、文件和分隔线 |
+| `ui.row(*components)` | 按钮和溢出菜单合计最多五个，或一个选择菜单 |
 
-URL 可以写成 `attachment://name`，以显示随消息上传的文件。每个构建器都接受 `id=`，作为可选的数字组件 ID，`ui.raw(dict)` 可以原样传入一个 `ui` 尚未提供构建器的组件。项目过多、标签过长，或在带按钮的行中放入选择菜单，都会在构建时引发 `ValueError`。每个构建器都返回一个带类型的字典，例如 `ui.ButtonDict`、`ui.RowDict`、`ui.TextDict`、`ui.SectionDict`、`ui.ThumbnailDict`、`ui.MediaGalleryDict`、`ui.GalleryItemDict`、`ui.FileDict`、`ui.SeparatorDict`、`ui.ContainerDict`、`ui.StringSelectDict`、`ui.SelectOptionDict`、`ui.EntitySelectDict` 和 `ui.SelectDefaultDict`，`ui.raw` 则返回 `ui.RawComponent`；可以用它们来标注你自己的辅助函数，就像下面的 `ballot` 那样。
+URL 可以写成 `attachment://name`，以显示随消息上传的文件。每个构建器都接受 `id=`，作为可选的数字组件 ID，`ui.raw(dict)` 可以原样传入一个 `ui` 尚未提供构建器的组件。项目过多、标签过长，或在带按钮的行中放入选择菜单，都会在构建时引发 `ValueError`。每个构建器都返回一个带类型的字典，例如 `ui.ButtonDict`、`ui.RowDict`、`ui.TextDict`、`ui.SectionDict`、`ui.ThumbnailDict`、`ui.MediaGalleryDict`、`ui.GalleryItemDict`、`ui.FileDict`、`ui.SeparatorDict`、`ui.ContainerDict`、`ui.CollapsibleDict`、`ui.CollapsibleItemDict`、`ui.OverflowMenuDict`、`ui.MenuGroupDict`、`ui.MenuItemDict`、`ui.StringSelectDict`、`ui.SelectOptionDict`、`ui.EntitySelectDict` 和 `ui.SelectDefaultDict`，`ui.raw` 则返回 `ui.RawComponent`；可以用它们来标注你自己的辅助函数，就像下面的 `ballot` 那样。
 
 ## 按钮 { #buttons }
 
 - `ui.button(label, custom_id=..., style=ButtonStyle.SECONDARY)` 被点击时会把 `custom_id` 发送给机器人。`style` 可以是 `PRIMARY`、`SECONDARY`、`SUCCESS` 或 `DANGER`。
 - `ui.link_button(label, url)` 打开一个 URL，永远不会触达机器人。
 - `ui.premium_button(sku_id)` 用于出售应用的某个 SKU，永远不会触达机器人。
+- `ui.overflow_menu(*groups)` 是一个按钮，点开后最多显示八个条目，用 `ui.menu_group(*items, label=None)` 分组。`ui.menu_item(label, custom_id=...)` 像按钮一样发送自定义 ID，无法撤销的操作用 `style=MenuActionItemStyle.DANGER`；`ui.menu_link(label, url)` 打开一个 URL。菜单放在 `ui.row` 中或作为 section 的附属组件，并让消息成为 Components V2 消息。
 
 按钮接受 `emoji=`：一个 Unicode 表情符号、一个按 Discord 显示格式书写的自定义表情符号（`<:name:id>`，动态表情为 `<a:name:id>`，与 `fmt.emoji` 生成的一致），或一个 `Emoji` 或 `PartialEmoji` 模型。`PartialEmoji.parse(text)` 可以读取这样的字符串。按钮还接受 `disabled=True`。标签最多 80 个字符，自定义 ID 为 1 到 100 个字符。
 

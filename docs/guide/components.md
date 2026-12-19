@@ -21,21 +21,23 @@ These are Components V2: the components make up the whole message, with `ui.text
 | Builder | What it shows |
 |---|---|
 | `ui.text(markdown)` | text, with Discord's markdown |
-| `ui.section(*texts, accessory=...)` | one to three texts with a button or a thumbnail beside them |
-| `ui.thumbnail(url, description=None, spoiler=False)` | a small image, only as a section's accessory |
+| `ui.section(*texts, accessory=...)` | one to three texts with a button, a thumbnail or an overflow menu beside them |
+| `ui.thumbnail(url, description=None, spoiler=False, size=None)` | a small image, only as a section's accessory; `size` is a `ThumbnailSize`, large and responsive by default |
 | `ui.media_gallery(*items)` | one to ten images or videos, each a `ui.gallery_item(url, description=None, spoiler=False)` |
 | `ui.file(filename, spoiler=False)` | a file uploaded with the message under that name |
 | `ui.separator(divider=True, spacing=1)` | space between components, `spacing=2` for large, with a line unless `divider=False` |
-| `ui.container(*components, accent_color=None, spoiler=False)` | a box around rows, texts, sections, galleries, files and separators, with a colored edge |
-| `ui.row(*components)` | up to five buttons, or one select menu |
+| `ui.container(*components, accent_color=None, spoiler=False)` | a box around rows, texts, sections, galleries, files, separators and collapsibles, with a colored edge |
+| `ui.collapsible(*items)` | one to ten `ui.collapsible_item(label, *components, description=None, expanded=False)` that each user opens and closes, with rows, texts, sections, galleries, files and separators inside |
+| `ui.row(*components)` | up to five buttons and overflow menus, or one select menu |
 
-A URL can be `attachment://name` to show a file uploaded with the message. Every builder takes `id=` for the optional numeric component id, and `ui.raw(dict)` passes a component that `ui` has no builder for yet, unchanged. Too many items, a label that is too long or a select inside a row with buttons raises `ValueError` when you build it. Each builder returns a typed dictionary, such as `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict` and `ui.SelectDefaultDict`, and `ui.raw` returns a `ui.RawComponent`; annotate your own helpers with them, as `ballot` below does.
+A URL can be `attachment://name` to show a file uploaded with the message. Every builder takes `id=` for the optional numeric component id, and `ui.raw(dict)` passes a component that `ui` has no builder for yet, unchanged. Too many items, a label that is too long or a select inside a row with buttons raises `ValueError` when you build it. Each builder returns a typed dictionary, such as `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.CollapsibleDict`, `ui.CollapsibleItemDict`, `ui.OverflowMenuDict`, `ui.MenuGroupDict`, `ui.MenuItemDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict` and `ui.SelectDefaultDict`, and `ui.raw` returns a `ui.RawComponent`; annotate your own helpers with them, as `ballot` below does.
 
 ## Buttons
 
 - `ui.button(label, custom_id=..., style=ButtonStyle.SECONDARY)` sends `custom_id` to the bot when clicked. `style` is `PRIMARY`, `SECONDARY`, `SUCCESS` or `DANGER`.
 - `ui.link_button(label, url)` opens a URL and never reaches the bot.
 - `ui.premium_button(sku_id)` offers an SKU of the app for sale and never reaches the bot.
+- `ui.overflow_menu(*groups)` is a button that opens up to eight entries, grouped by `ui.menu_group(*items, label=None)`. `ui.menu_item(label, custom_id=...)` sends its custom id like a button, with `style=MenuActionItemStyle.DANGER` for an action that cannot be undone, and `ui.menu_link(label, url)` opens a URL. The menu goes in a `ui.row` or as a section's accessory, and makes the message Components V2.
 
 Buttons take `emoji=`: a Unicode emoji, a custom emoji written as Discord shows it (`<:name:id>`, or `<a:name:id>` when animated, as `fmt.emoji` makes it), or an `Emoji` or `PartialEmoji` model. `PartialEmoji.parse(text)` reads such a string. Buttons also take `disabled=True`. A label is at most 80 characters and a custom id 1 to 100.
 

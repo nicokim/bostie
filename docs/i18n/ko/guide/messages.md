@@ -41,7 +41,7 @@ description: "임베드, 파일 업로드, 투표, 답장, 전달, Components V2
 
 ## Components V2 { #components-v2 }
 
-`components`에 레이아웃 컴포넌트(`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator`, `ui.thumbnail`)가 들어 있는 메시지는 Components V2 메시지입니다. bostie가 `IS_COMPONENTS_V2` 플래그를 설정하고, 컴포넌트가 메시지 전체가 됩니다. 이런 메시지에는 `content`, `embeds`, 스티커, 투표를 넣을 수 없으며, 넘기면 bostie가 `ValueError`를 발생시킵니다. 텍스트는 대신 `ui.text`에 넣으세요. `ui.row`에 담은 버튼과 선택 메뉴만 쓰는 경우에는 내용이 있는 기존 메시지에서도 동작합니다.
+`components`에 레이아웃 컴포넌트(`ui.text`, `ui.section`, `ui.container`, `ui.media_gallery`, `ui.file`, `ui.separator`, `ui.thumbnail`, `ui.collapsible`)나 `ui.overflow_menu`가 든 `ui.row`가 들어 있는 메시지는 Components V2 메시지입니다. bostie가 `IS_COMPONENTS_V2` 플래그를 설정하고, 컴포넌트가 메시지 전체가 됩니다. 이런 메시지에는 `content`, `embeds`, 스티커, 투표를 넣을 수 없으며, 넘기면 bostie가 `ValueError`를 발생시킵니다. 텍스트는 대신 `ui.text`에 넣으세요. `ui.row`에 담은 버튼과 선택 메뉴만 쓰는 경우에는 내용이 있는 기존 메시지에서도 동작합니다.
 
 ## 답장 { #replies }
 

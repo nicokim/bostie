@@ -9,8 +9,10 @@ from bostie import (
     ChannelSelect,
     ChannelType,
     Emoji,
+    MenuActionItemStyle,
     PartialEmoji,
     SelectDefaultValue,
+    ThumbnailSize,
     ui,
 )
 from bostie.models import decode_components
@@ -187,6 +189,11 @@ CHOICE = ui.group_option("One", "1")
         (lambda: ui.file_upload("f", max_values=11), "max_values must be 1-10"),
         (lambda: ui.radio_group("r", [CHOICE]), "takes 2-10 items"),
         (lambda: ui.checkbox_group("c", [CHOICE] * 11), "checkbox group takes 1-10"),
+        (
+            lambda: ui.overflow_menu(*[ui.menu_group(ui.menu_link("x", "u"))] * 9),
+            "an overflow menu takes 1-8 items, got 9",
+        ),
+        (lambda: ui.color_picker("c", default=0x1000000), "default must be 0-16777215"),
     ],
 )
 def test_builders_refuse_what_discord_would_reject(
@@ -260,6 +267,84 @@ def test_ui_v2_builders_return_discord_component_dicts() -> None:
         "accent_color": 0x5865F2,
         "spoiler": False,
     }
+
+
+def test_overflow_menus_collapsibles_and_color_pickers_match_discords_examples() -> (
+    None
+):
+    moderation = ui.row(
+        ui.button("Mute", custom_id="mute", style=ButtonStyle.PRIMARY),
+        ui.overflow_menu(
+            ui.menu_group(
+                ui.menu_item("Kick", custom_id="kick"),
+                ui.menu_item("Ban", custom_id="ban", style=MenuActionItemStyle.DANGER),
+                label="Additional Actions",
+            ),
+            ui.menu_group(ui.menu_link("View History", "https://discord.com")),
+        ),
+    )
+    changelog = ui.collapsible(
+        ui.collapsible_item("New Content", ui.text("Two new heroes"), expanded=True),
+        ui.collapsible_item("Fixes", ui.text("- Cows can't stack anymore")),
+    )
+
+    assert moderation["components"][1] == {
+        "type": 25,
+        "groups": [
+            {
+                "label": "Additional Actions",
+                "components": [
+                    {
+                        "type": 26,
+                        "label": "Kick",
+                        "style": 1,
+                        "custom_id": "kick",
+                        "disabled": False,
+                    },
+                    {
+                        "type": 26,
+                        "label": "Ban",
+                        "style": 2,
+                        "custom_id": "ban",
+                        "disabled": False,
+                    },
+                ],
+            },
+            {
+                "components": [
+                    {
+                        "type": 26,
+                        "label": "View History",
+                        "style": 3,
+                        "url": "https://discord.com",
+                        "disabled": False,
+                    }
+                ]
+            },
+        ],
+    }
+    assert changelog == {
+        "type": 24,
+        "items": [
+            {
+                "label": "New Content",
+                "expanded": True,
+                "components": [{"type": 10, "content": "Two new heroes"}],
+            },
+            {
+                "label": "Fixes",
+                "expanded": False,
+                "components": [{"type": 10, "content": "- Cows can't stack anymore"}],
+            },
+        ],
+    }
+    assert ui.color_picker("accent_color", default=0x5865F2) == {
+        "type": 28,
+        "custom_id": "accent_color",
+        "required": True,
+        "default": 5793266,
+    }
+    assert ui.thumbnail("u", size=ThumbnailSize.SMALL)["size"] == 4
 
 
 def test_ui_modal_builders_return_discord_modal_dicts() -> None:
@@ -381,10 +466,10 @@ def test_a_pager_builds_restart_safe_page_buttons() -> None:
         "help:voice:0",
         "help:voice:1",
     ]
-    assert (counter.get("label"), counter["disabled"]) == ("1 / 3", True)
-    assert [b["disabled"] for b in middle["components"]] == [False, True, False]
-    assert [b["disabled"] for b in last["components"]] == [False, True, True]
-    assert previous["disabled"] is True
+    assert (counter.get("label"), counter.get("disabled")) == ("1 / 3", True)
+    assert [b.get("disabled") for b in middle["components"]] == [False, True, False]
+    assert [b.get("disabled") for b in last["components"]] == [False, True, True]
+    assert previous.get("disabled") is True
     assert route.match(str(following.get("custom_id"))) == {"topic": "voice", "page": 1}
     with pytest.raises(ValueError, match="page must be 0-2"):
         ui.pager(route, 3, 3, topic="voice")

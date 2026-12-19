@@ -22,21 +22,23 @@ Estos son Components V2: los componentes forman el mensaje completo, con `ui.tex
 | Builder | Qué muestra |
 |---|---|
 | `ui.text(markdown)` | texto, con el markdown de Discord |
-| `ui.section(*texts, accessory=...)` | de uno a tres textos con un botón o una miniatura al lado |
-| `ui.thumbnail(url, description=None, spoiler=False)` | una imagen pequeña, solo como accesorio de una sección |
+| `ui.section(*texts, accessory=...)` | de uno a tres textos con un botón, una miniatura o un menú de acciones al lado |
+| `ui.thumbnail(url, description=None, spoiler=False, size=None)` | una imagen pequeña, solo como accesorio de una sección; `size` es un `ThumbnailSize`, grande y adaptable por defecto |
 | `ui.media_gallery(*items)` | de una a diez imágenes o videos, cada uno un `ui.gallery_item(url, description=None, spoiler=False)` |
 | `ui.file(filename, spoiler=False)` | un archivo subido con el mensaje con ese nombre |
 | `ui.separator(divider=True, spacing=1)` | espacio entre componentes, `spacing=2` para uno grande, con una línea salvo que `divider=False` |
-| `ui.container(*components, accent_color=None, spoiler=False)` | un recuadro alrededor de filas, textos, secciones, galerías, archivos y separadores, con un borde de color |
-| `ui.row(*components)` | hasta cinco botones, o un menú de selección |
+| `ui.container(*components, accent_color=None, spoiler=False)` | un recuadro alrededor de filas, textos, secciones, galerías, archivos, separadores y desplegables, con un borde de color |
+| `ui.collapsible(*items)` | de uno a diez `ui.collapsible_item(label, *components, description=None, expanded=False)` que cada usuario abre y cierra por su cuenta, con filas, textos, secciones, galerías, archivos y separadores adentro |
+| `ui.row(*components)` | hasta cinco botones y menús de acciones, o un menú de selección |
 
-Una URL puede ser `attachment://name` para mostrar un archivo subido con el mensaje. Todos los builders aceptan `id=` para el id numérico opcional del componente, y `ui.raw(dict)` pasa sin cambios un componente para el que `ui` todavía no tiene builder. Demasiados elementos, una etiqueta demasiado larga o un menú de selección dentro de una fila con botones lanzan `ValueError` al construirlos. Cada builder devuelve un diccionario tipado, como `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict` y `ui.SelectDefaultDict`, y `ui.raw` devuelve un `ui.RawComponent`; anota tus propias funciones auxiliares con ellos, como hace `ballot` más abajo.
+Una URL puede ser `attachment://name` para mostrar un archivo subido con el mensaje. Todos los builders aceptan `id=` para el id numérico opcional del componente, y `ui.raw(dict)` pasa sin cambios un componente para el que `ui` todavía no tiene builder. Demasiados elementos, una etiqueta demasiado larga o un menú de selección dentro de una fila con botones lanzan `ValueError` al construirlos. Cada builder devuelve un diccionario tipado, como `ui.ButtonDict`, `ui.RowDict`, `ui.TextDict`, `ui.SectionDict`, `ui.ThumbnailDict`, `ui.MediaGalleryDict`, `ui.GalleryItemDict`, `ui.FileDict`, `ui.SeparatorDict`, `ui.ContainerDict`, `ui.CollapsibleDict`, `ui.CollapsibleItemDict`, `ui.OverflowMenuDict`, `ui.MenuGroupDict`, `ui.MenuItemDict`, `ui.StringSelectDict`, `ui.SelectOptionDict`, `ui.EntitySelectDict` y `ui.SelectDefaultDict`, y `ui.raw` devuelve un `ui.RawComponent`; anota tus propias funciones auxiliares con ellos, como hace `ballot` más abajo.
 
 ## Botones { #buttons }
 
 - `ui.button(label, custom_id=..., style=ButtonStyle.SECONDARY)` le envía `custom_id` al bot cuando se hace clic. `style` es `PRIMARY`, `SECONDARY`, `SUCCESS` o `DANGER`.
 - `ui.link_button(label, url)` abre una URL y nunca llega al bot.
 - `ui.premium_button(sku_id)` ofrece a la venta un SKU de la aplicación y nunca llega al bot.
+- `ui.overflow_menu(*groups)` es un botón que abre hasta ocho entradas, agrupadas con `ui.menu_group(*items, label=None)`. `ui.menu_item(label, custom_id=...)` envía su custom id como un botón, con `style=MenuActionItemStyle.DANGER` para una acción que no se puede deshacer, y `ui.menu_link(label, url)` abre una URL. El menú va en una `ui.row` o como accesorio de una sección, y convierte el mensaje en Components V2.
 
 Los botones aceptan `emoji=`: un emoji Unicode, un emoji personalizado escrito como lo muestra Discord (`<:name:id>`, o `<a:name:id>` si es animado, como lo genera `fmt.emoji`), o un modelo `Emoji` o `PartialEmoji`. `PartialEmoji.parse(text)` lee una cadena así. Los botones también aceptan `disabled=True`. Una etiqueta tiene como máximo 80 caracteres y un custom id, de 1 a 100.
 

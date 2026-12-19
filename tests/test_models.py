@@ -17,8 +17,10 @@ from bostie.enums import (
     EmbedFlags,
     EmbedType,
     GuildFeature,
+    MenuActionItemStyle,
     MessageFlags,
     OptionType,
+    ThumbnailSize,
 )
 from bostie.events import Ready
 from bostie.file import File
@@ -31,6 +33,7 @@ from bostie.models import (
     Button,
     Channel,
     ChannelSelect,
+    Collapsible,
     CommandInteraction,
     CommandInteractionMetadata,
     ComponentData,
@@ -49,6 +52,7 @@ from bostie.models import (
     Message,
     ModalInteractionMetadata,
     ModalSubmitInteraction,
+    OverflowMenu,
     PartialChannel,
     PartialEntitlement,
     ResolvedMember,
@@ -58,6 +62,7 @@ from bostie.models import (
     StringSelect,
     StringSelectData,
     SubmittedCheckbox,
+    SubmittedColorPicker,
     SubmittedFileUpload,
     SubmittedLabel,
     SubmittedRadioGroup,
@@ -199,7 +204,7 @@ def test_components_decode_known_types_and_keep_unknown_ones() -> None:
 def test_components_v2_decode_into_their_models() -> None:
     message = decode(Message, payload("events/MESSAGE_CREATE.components_v2.json"))
 
-    container, file = message.components
+    container, file, collapsible = message.components
 
     assert isinstance(container, Container)
     assert (container.type, container.accent_color) == (ComponentType.CONTAINER, 703487)
@@ -215,8 +220,22 @@ def test_components_v2_decode_into_their_models() -> None:
     assert [type(child) for child in section.components] == [TextDisplay]
     assert isinstance(section.accessory, Thumbnail)
     assert section.accessory.description == "A wild coyote"
+    assert section.accessory.size is ThumbnailSize.LARGE
     assert isinstance(buttons, ActionRow)
-    assert [type(child) for child in buttons.components] == [Button, Button]
+    *_, menu = buttons.components
+    assert [type(child) for child in buttons.components] == [
+        Button,
+        Button,
+        OverflowMenu,
+    ]
+    assert isinstance(menu, OverflowMenu)
+    (group,) = menu.groups
+    photo, facts = group.components
+    assert (group.label, photo.custom_id, facts.style) == (
+        "More",
+        "take_photo",
+        MenuActionItemStyle.LINK,
+    )
     assert isinstance(picker, ActionRow)
     (where,) = picker.components
     assert isinstance(where, ChannelSelect)
@@ -231,6 +250,10 @@ def test_components_v2_decode_into_their_models() -> None:
         482113,
         message.attachments[0].id,
     )
+    assert isinstance(collapsible, Collapsible)
+    (tips,) = collapsible.items
+    assert (tips.label, tips.expanded) == ("How to stay safe", True)
+    assert [type(child) for child in tips.components] == [TextDisplay]
 
 
 def test_a_component_with_a_changed_shape_does_not_hide_its_siblings() -> None:
@@ -422,6 +445,7 @@ def test_a_modal_submit_decodes_each_answer_inside_its_label() -> None:
         ),
         SubmittedCheckbox(id=9, custom_id="subscribe", value=True),
         SubmittedStringSelect(id=11, custom_id="topics", values=("queue", "voice")),
+        SubmittedColorPicker(id=13, custom_id="accent", value=0x57F287),
     ]
     assert modal.data.resolved.attachments[1564615271093121025].filename == (
         "queue.png"
@@ -641,6 +665,7 @@ def test_an_edit_body_keeps_listed_attachments_and_sends_none_as_null() -> None:
 def test_v2_components_set_their_flag_and_clear_or_refuse_content() -> None:
     received = UnknownComponent(type=17, raw=msgspec.Raw(b'{"type":17}'))
     legacy_row = ui.row(ui.button("Go", custom_id="go"))
+    menu = ui.overflow_menu(ui.menu_group(ui.menu_item("Kick", custom_id="kick")))
 
     with_text, _ = build_message(
         components=[ui.text("hi")], flags=MessageFlags.SUPPRESS_NOTIFICATIONS
@@ -658,6 +683,7 @@ def test_v2_components_set_their_flag_and_clear_or_refuse_content() -> None:
     assert resent["flags"] == v2
     assert build_message(flags=v2)[0] == {"flags": v2, "content": None, "embeds": []}
     assert legacy.keys() == {"content", "components"}
+    assert build_message(components=[ui.row(menu)])[0]["flags"] == v2
     with pytest.raises(ValueError, match="Components V2"):
         build_message("hi", components=[ui.text("hi")])
     with pytest.raises(ValueError, match="Components V2"):

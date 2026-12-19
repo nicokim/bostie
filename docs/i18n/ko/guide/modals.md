@@ -30,10 +30,11 @@ description: "텍스트 상자, 선택 메뉴, 파일 업로드, 라디오 그�
 | 2~10개 중 하나 선택 | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`, 값 또는 `None` |
 | 1~10개 중 여러 개 선택 | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | 예/아니요 체크박스 하나 | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`, `bool` |
+| 색 | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`, RGB `int`, 선택 입력이 비어 있으면 `None` |
 
 체크박스를 제외한 모든 입력은 `required`를 받으며 기본값은 `True`이고, `min_values=0`을 쓰려면 `required=False`가 필요합니다. `text_input`은 여러 줄 입력을 위한 `style=TextInputStyle.PARAGRAPH`, `placeholder`, 미리 채워 둘 `value`, `min_length`(0~4000), `max_length`(1~4000)를 받습니다. `file_upload`는 최대 10개 파일까지의 `min_values`와 `max_values`, 그리고 `["image", ".pdf"]` 같은 `file_types`를 받습니다. 라디오와 체크박스 옵션은 `ui.group_option(label, value, description=None, default=False)`이며, `max_values`가 없는 체크박스 그룹에서는 사용자가 모든 옵션을 체크할 수 있습니다.
 
-빌더는 `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict`, `ui.GroupOptionDict`를 반환합니다. `ModalContext`의 읽기 메서드는 입력의 커스텀 ID를 받습니다. 모달에 없는 ID를 넘기면 `KeyError`가 발생하고, 체크박스에 `ctx.text`를 쓰는 것처럼 다른 종류의 입력을 읽으면 `TypeError`가 발생합니다.
+빌더는 `ui.ModalDict`, `ui.LabelDict`, `ui.TextInputDict`, `ui.FileUploadDict`, `ui.RadioGroupDict`, `ui.CheckboxGroupDict`, `ui.CheckboxDict`, `ui.ColorPickerDict`, `ui.GroupOptionDict`를 반환합니다. `ModalContext`의 읽기 메서드는 입력의 커스텀 ID를 받습니다. 모달에 없는 ID를 넘기면 `KeyError`가 발생하고, 체크박스에 `ctx.text`를 쓰는 것처럼 다른 종류의 입력을 읽으면 `TypeError`가 발생합니다.
 
 ## 모달을 연 메시지 수정하기 { #updating-the-message-that-opened-the-modal }
 

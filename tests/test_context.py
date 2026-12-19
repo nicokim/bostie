@@ -251,6 +251,7 @@ def test_a_modal_context_reads_each_answer_by_custom_id() -> None:
                 "queue.png"
             ]
             assert ctx.checked("subscribe") is True
+            assert ctx.color("accent") == 0x57F287
             with pytest.raises(KeyError, match="has no input 'missing'"):
                 ctx.text("missing")
             with pytest.raises(TypeError, match="'rating' is a SubmittedRadioGroup"):

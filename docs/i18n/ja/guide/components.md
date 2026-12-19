@@ -22,21 +22,23 @@ description: "bostie.ui でボタン、セレクトメニュー、Components V2 
 | ビルダー | 表示されるもの |
 |---|---|
 | `ui.text(markdown)` | Discord のマークダウンを使えるテキスト |
-| `ui.section(*texts, accessory=...)` | 1〜3 個のテキストと、その横に置くボタンまたはサムネイル |
-| `ui.thumbnail(url, description=None, spoiler=False)` | 小さな画像。セクションのアクセサリーとしてのみ使用 |
+| `ui.section(*texts, accessory=...)` | 1〜3 個のテキストと、その横に置くボタン、サムネイル、またはオーバーフローメニュー |
+| `ui.thumbnail(url, description=None, spoiler=False, size=None)` | 小さな画像。セクションのアクセサリーとしてのみ使用。`size` は `ThumbnailSize` で、既定はレスポンシブな大サイズ |
 | `ui.media_gallery(*items)` | 1〜10 個の画像または動画。それぞれ `ui.gallery_item(url, description=None, spoiler=False)` で作る |
 | `ui.file(filename, spoiler=False)` | メッセージと一緒にその名前でアップロードされたファイル |
 | `ui.separator(divider=True, spacing=1)` | コンポーネント間の余白。`spacing=2` で大きくなり、`divider=False` でない限り線が入る |
-| `ui.container(*components, accent_color=None, spoiler=False)` | 行、テキスト、セクション、ギャラリー、ファイル、区切りを囲み、色付きの縁を持つボックス |
-| `ui.row(*components)` | 最大 5 個のボタン、または 1 個のセレクトメニュー |
+| `ui.container(*components, accent_color=None, spoiler=False)` | 行、テキスト、セクション、ギャラリー、ファイル、区切り、折りたたみを囲み、色付きの縁を持つボックス |
+| `ui.collapsible(*items)` | 1〜10 個の `ui.collapsible_item(label, *components, description=None, expanded=False)`。各ユーザーが自分で開閉でき、中に行、テキスト、セクション、ギャラリー、ファイル、区切りを入れられる |
+| `ui.row(*components)` | ボタンとオーバーフローメニューを合わせて最大 5 個、または 1 個のセレクトメニュー |
 
-URL に `attachment://name` を指定すると、メッセージと一緒にアップロードしたファイルを表示できます。どのビルダーも、任意の数値のコンポーネント ID を指定する `id=` を受け取ります。`ui.raw(dict)` は、`ui` にまだビルダーがないコンポーネントをそのまま渡します。項目が多すぎる場合、ラベルが長すぎる場合、ボタンと同じ行にセレクトメニューを入れた場合は、組み立てた時点で `ValueError` が送出されます。各ビルダーは `ui.ButtonDict`、`ui.RowDict`、`ui.TextDict`、`ui.SectionDict`、`ui.ThumbnailDict`、`ui.MediaGalleryDict`、`ui.GalleryItemDict`、`ui.FileDict`、`ui.SeparatorDict`、`ui.ContainerDict`、`ui.StringSelectDict`、`ui.SelectOptionDict`、`ui.EntitySelectDict`、`ui.SelectDefaultDict` といった型付きの辞書を返し、`ui.raw` は `ui.RawComponent` を返します。後述の `ballot` のように、自作のヘルパーにはこれらで型注釈を付けてください。
+URL に `attachment://name` を指定すると、メッセージと一緒にアップロードしたファイルを表示できます。どのビルダーも、任意の数値のコンポーネント ID を指定する `id=` を受け取ります。`ui.raw(dict)` は、`ui` にまだビルダーがないコンポーネントをそのまま渡します。項目が多すぎる場合、ラベルが長すぎる場合、ボタンと同じ行にセレクトメニューを入れた場合は、組み立てた時点で `ValueError` が送出されます。各ビルダーは `ui.ButtonDict`、`ui.RowDict`、`ui.TextDict`、`ui.SectionDict`、`ui.ThumbnailDict`、`ui.MediaGalleryDict`、`ui.GalleryItemDict`、`ui.FileDict`、`ui.SeparatorDict`、`ui.ContainerDict`、`ui.CollapsibleDict`、`ui.CollapsibleItemDict`、`ui.OverflowMenuDict`、`ui.MenuGroupDict`、`ui.MenuItemDict`、`ui.StringSelectDict`、`ui.SelectOptionDict`、`ui.EntitySelectDict`、`ui.SelectDefaultDict` といった型付きの辞書を返し、`ui.raw` は `ui.RawComponent` を返します。後述の `ballot` のように、自作のヘルパーにはこれらで型注釈を付けてください。
 
 ## ボタン { #buttons }
 
 - `ui.button(label, custom_id=..., style=ButtonStyle.SECONDARY)` は、クリックされると `custom_id` を Bot に送ります。`style` は `PRIMARY`、`SECONDARY`、`SUCCESS`、`DANGER` のいずれかです。
 - `ui.link_button(label, url)` は URL を開くだけで、Bot には届きません。
 - `ui.premium_button(sku_id)` はアプリの SKU を販売用に提示するだけで、Bot には届きません。
+- `ui.overflow_menu(*groups)` は、最大 8 個の項目を開くボタンです。項目は `ui.menu_group(*items, label=None)` でグループにまとめます。`ui.menu_item(label, custom_id=...)` はボタンと同じようにカスタム ID を送り、取り消せない操作には `style=MenuActionItemStyle.DANGER` を指定します。`ui.menu_link(label, url)` は URL を開きます。メニューは `ui.row` の中か、セクションのアクセサリーとして置き、メッセージは Components V2 になります。
 
 ボタンは `emoji=` を受け取ります。指定できるのは、Unicode の絵文字、Discord が表示するとおりに書いたカスタム絵文字（`<:name:id>`、アニメーション絵文字なら `<a:name:id>`。`fmt.emoji` で作れる形式です）、または `Emoji` か `PartialEmoji` のモデルです。`PartialEmoji.parse(text)` はこの形式の文字列を読み取ります。ボタンは `disabled=True` も受け取ります。ラベルは最大 80 文字、カスタム ID は 1〜100 文字です。
 

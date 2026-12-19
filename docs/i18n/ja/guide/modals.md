@@ -30,10 +30,11 @@ description: "テキスト入力、セレクト、ファイルのアップロー
 | 2〜10 個から 1 つを選ぶ | `ui.radio_group(custom_id, options)` | `ctx.choice(custom_id)`（値または `None`） |
 | 1〜10 個から複数を選ぶ | `ui.checkbox_group(custom_id, options)` | `ctx.values(custom_id)` |
 | はい・いいえのチェックボックス 1 つ | `ui.checkbox(custom_id, default=False)` | `ctx.checked(custom_id)`（`bool`） |
+| 色 | `ui.color_picker(custom_id, default=None)` | `ctx.color(custom_id)`（RGB の `int`。任意の入力が空なら `None`） |
 
 チェックボックス以外の入力欄はすべて `required` を受け取り、既定値は `True` です。`min_values=0` には `required=False` が必要です。`text_input` は、複数行にする `style=TextInputStyle.PARAGRAPH`、`placeholder`、あらかじめ値を入れておく `value`、`min_length`（0〜4000）、`max_length`（1〜4000）を受け取ります。`file_upload` は `min_values` と `max_values`（最大 10 ファイル）、`["image", ".pdf"]` のような `file_types` を受け取ります。ラジオボタンとチェックボックスの選択肢は `ui.group_option(label, value, description=None, default=False)` で作ります。`max_values` を指定しないチェックボックスグループでは、ユーザーはすべての選択肢にチェックを付けられます。
 
-ビルダーは `ui.ModalDict`、`ui.LabelDict`、`ui.TextInputDict`、`ui.FileUploadDict`、`ui.RadioGroupDict`、`ui.CheckboxGroupDict`、`ui.CheckboxDict`、`ui.GroupOptionDict` を返します。`ModalContext` の読み取りメソッドは、入力欄のカスタム ID を受け取ります。モーダルにない ID を渡すと `KeyError` が送出され、チェックボックスに `ctx.text` を使うなど、種類の違う入力欄を読むと `TypeError` が送出されます。
+ビルダーは `ui.ModalDict`、`ui.LabelDict`、`ui.TextInputDict`、`ui.FileUploadDict`、`ui.RadioGroupDict`、`ui.CheckboxGroupDict`、`ui.CheckboxDict`、`ui.ColorPickerDict`、`ui.GroupOptionDict` を返します。`ModalContext` の読み取りメソッドは、入力欄のカスタム ID を受け取ります。モーダルにない ID を渡すと `KeyError` が送出され、チェックボックスに `ctx.text` を使うなど、種類の違う入力欄を読むと `TypeError` が送出されます。
 
 ## モーダルを開いたメッセージを更新する { #updating-the-message-that-opened-the-modal }
 
