@@ -14,10 +14,9 @@ from bostie.models import (
     InstallParams,
 )
 from bostie.models.application import Application as ApplicationModel
-from bostie.models.base import decoder
-from bostie.rest._base import ResourceGroup, wire
+from bostie.rest._base import ResourceGroup, each, wire
 
-_METADATA = decoder(tuple[ApplicationRoleConnectionMetadata, ...]).decode
+_METADATA = each(ApplicationRoleConnectionMetadata)
 
 
 class ApplicationEdit(TypedDict, total=False):

@@ -669,7 +669,7 @@ Used by:
 
 Used by:
 
-- [aws-lc-sys 0.47.0](https://github.com/aws/aws-lc-rs)
+- [aws-lc-sys 0.48.0](https://github.com/aws/aws-lc-rs)
 - [hax-lib-macros 0.3.6](https://github.com/hacspec/hax)
 - [hax-lib 0.3.6](https://github.com/hacspec/hax)
 - [libcrux-intrinsics 0.0.6](https://github.com/cryspen/libcrux)
@@ -677,7 +677,7 @@ Used by:
 - [libcrux-secrets 0.0.5](https://github.com/cryspen/libcrux)
 - [libcrux-sha3 0.0.8](https://github.com/cryspen/libcrux)
 - [libcrux-traits 0.0.6](https://github.com/cryspen/libcrux)
-- [sync_wrapper 1.0.2](https://github.com/Actyx/sync_wrapper)
+- [sync_wrapper 1.0.3](https://github.com/Actyx/sync_wrapper)
 
 ````text
 Apache License
@@ -760,7 +760,7 @@ limitations under the License.
 
 Used by:
 
-- [aws-lc-sys 0.47.0](https://github.com/aws/aws-lc-rs)
+- [aws-lc-sys 0.48.0](https://github.com/aws/aws-lc-rs)
 
 ````text
 /*
@@ -807,8 +807,8 @@ Used by:
 
 Used by:
 
-- [zstd-safe 8.4.0](https://github.com/gyscos/zstd-rs)
-- [zstd-sys 2.2.0+zstd.1.6.0](https://github.com/gyscos/zstd-rs)
+- [zstd-safe 8.5.0](https://github.com/gyscos/zstd-rs)
+- [zstd-sys 2.2.1+zstd.1.6.0](https://github.com/gyscos/zstd-rs)
 
 ````text
 BSD 3-Clause License
@@ -844,7 +844,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- [zstd-sys 2.2.0+zstd.1.6.0](https://github.com/gyscos/zstd-rs)
+- [zstd-sys 2.2.1+zstd.1.6.0](https://github.com/gyscos/zstd-rs)
 
 ````text
 BSD License
@@ -919,7 +919,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used by:
 
-- [curve25519-dalek 4.1.3](https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek)
+- [curve25519-dalek 4.1.4](https://github.com/dalek-cryptography/curve25519-dalek/tree/main/curve25519-dalek)
 
 ````text
 Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
@@ -1175,7 +1175,7 @@ Used by:
 
 Used by:
 
-- [aws-lc-sys 0.47.0](https://github.com/aws/aws-lc-rs)
+- [aws-lc-sys 0.48.0](https://github.com/aws/aws-lc-rs)
 
 ````text
 AWS Libcrypto (AWS-LC)
@@ -1541,7 +1541,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 Used by:
 
-- [aws-lc-rs 1.19.0](https://github.com/aws/aws-lc-rs)
+- [aws-lc-rs 1.20.0](https://github.com/aws/aws-lc-rs)
 
 ````text
 SPDX-License-Identifier: ISC AND (Apache-2.0 OR ISC)
@@ -1753,6 +1753,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Used by:
 
+- [windows-link 0.101.0](https://github.com/microsoft/windows-rs)
 - [windows-link 0.2.1](https://github.com/microsoft/windows-rs)
 - [windows-sys 0.61.2](https://github.com/microsoft/windows-rs)
 
@@ -2047,7 +2048,7 @@ Used by:
 
 - [cfg-if 1.0.5](https://github.com/rust-lang/cfg-if)
 - [openssl-probe 0.2.2](https://github.com/rustls/openssl-probe)
-- [socket2 0.6.5](https://github.com/rust-lang/socket2)
+- [socket2 0.6.7](https://github.com/rust-lang/socket2)
 
 ````text
 Copyright (c) 2014 Alex Crichton
@@ -2080,7 +2081,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [mio 1.2.5](https://github.com/tokio-rs/mio)
+- [mio 1.2.6](https://github.com/tokio-rs/mio)
 
 ````text
 Copyright (c) 2014 Carl Lerche and other MIO contributors
@@ -2246,7 +2247,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [hyper 1.13.0](https://github.com/hyperium/hyper)
+- [hyper 1.13.1](https://github.com/hyperium/hyper)
 
 ````text
 Copyright (c) 2014-2026 Sean McArthur
@@ -2367,10 +2368,11 @@ SOFTWARE.
 
 Used by:
 
-- [schannel 0.1.30](https://github.com/steffengy/schannel-rs)
+- [schannel 0.1.31](https://github.com/steffengy/schannel-rs)
 
 ````text
 Copyright (c) 2015 steffengy
+Portions of `src/link.rs` copyright (c) Microsoft Corporation.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
@@ -2613,9 +2615,9 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [hyper-rustls 0.27.10](https://github.com/rustls/hyper-rustls)
+- [hyper-rustls 0.27.11](https://github.com/rustls/hyper-rustls)
 - [rustls-native-certs 0.8.5](https://github.com/rustls/rustls-native-certs)
-- [rustls 0.23.46](https://github.com/rustls/rustls)
+- [rustls 0.23.49](https://github.com/rustls/rustls)
 
 ````text
 Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
@@ -2713,7 +2715,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [indexmap 2.14.2](https://github.com/indexmap-rs/indexmap)
+- [indexmap 2.15.0](https://github.com/indexmap-rs/indexmap)
 
 ````text
 Copyright (c) 2016--2017
@@ -2845,7 +2847,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [cipher 0.5.2](https://github.com/RustCrypto/traits)
+- [cipher 0.5.3](https://github.com/RustCrypto/traits)
 
 ````text
 Copyright (c) 2016-2025 RustCrypto Developers
@@ -3072,7 +3074,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [http 1.5.0](https://github.com/hyperium/http)
+- [http 1.6.0](https://github.com/hyperium/http)
 
 ````text
 Copyright (c) 2017 http-rs authors
@@ -3171,40 +3173,6 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [hex-literal 0.3.4](https://github.com/RustCrypto/utils)
-
-````text
-Copyright (c) 2018 Artyom Pavlov
-Copyright (c) 2018 The RustCrypto Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-````
-
-Used by:
-
 - [bytes 1.12.2](https://github.com/tokio-rs/bytes)
 
 ````text
@@ -3238,7 +3206,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [smallvec 1.16.6](https://github.com/smallvec/smallvec)
+- [smallvec 1.16.7](https://github.com/smallvec/smallvec)
 
 ````text
 Copyright (c) 2018 The Servo Project Developers
@@ -3304,7 +3272,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [ahash 0.8.15](https://github.com/tkaitchuck/ahash)
+- [ahash 0.8.17](https://github.com/tkaitchuck/ahash)
 
 ````text
 Copyright (c) 2018 Tom Kaitchuck
@@ -3631,7 +3599,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [block-buffer 0.12.1](https://github.com/RustCrypto/utils)
+- [block-buffer 0.12.3](https://github.com/RustCrypto/utils)
 
 ````text
 Copyright (c) 2018-2025 The RustCrypto Project Developers
@@ -3735,6 +3703,40 @@ Used by:
 
 ````text
 Copyright (c) 2018-2026 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+````
+
+Used by:
+
+- [getrandom 0.4.4](https://github.com/rust-random/getrandom)
+
+````text
+Copyright (c) 2018-2026 The rust-random Project Developers
+Copyright (c) 2014 The Rust Project Developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -4030,9 +4032,9 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [tracing-attributes 0.1.31](https://github.com/tokio-rs/tracing)
-- [tracing-core 0.1.36](https://github.com/tokio-rs/tracing)
-- [tracing 0.1.44](https://github.com/tokio-rs/tracing)
+- [tracing-attributes 0.1.32](https://github.com/tokio-rs/tracing)
+- [tracing-core 0.1.37](https://github.com/tokio-rs/tracing)
+- [tracing 0.1.45](https://github.com/tokio-rs/tracing)
 
 ````text
 Copyright (c) 2019 Tokio Contributors
@@ -4371,7 +4373,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [rubato 5.1.0](https://github.com/HEnquist/rubato)
+- [rubato 5.1.1](https://github.com/HEnquist/rubato)
 
 ````text
 Copyright (c) 2020 Henrik Enquist
@@ -4694,7 +4696,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [cpufeatures 0.3.1](https://github.com/RustCrypto/utils)
+- [cpufeatures 0.3.2](https://github.com/RustCrypto/utils)
 
 ````text
 Copyright (c) 2020-2026 The RustCrypto Project Developers
@@ -4727,7 +4729,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [tokio-websockets 0.13.3](https://github.com/Gelbpunkt/tokio-websockets/)
+- [tokio-websockets 0.13.4](https://github.com/Gelbpunkt/tokio-websockets/)
 
 ````text
 Copyright (c) 2021 Jens Reidel
@@ -5056,7 +5058,7 @@ DEALINGS IN THE SOFTWARE.
 Used by:
 
 - [cmov 0.5.4](https://github.com/RustCrypto/utils)
-- [hybrid-array 0.4.15](https://github.com/RustCrypto/hybrid-array)
+- [hybrid-array 0.4.16](https://github.com/RustCrypto/hybrid-array)
 
 ````text
 Copyright (c) 2022-2026 The RustCrypto Project Developers
@@ -5122,7 +5124,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [hyper-util 0.1.21](https://github.com/hyperium/hyper-util)
+- [hyper-util 0.1.22](https://github.com/hyperium/hyper-util)
 
 ````text
 Copyright (c) 2023-2025 Sean McArthur
@@ -5244,7 +5246,7 @@ SOFTWARE.
 
 Used by:
 
-- [ctutils 0.4.8](https://github.com/RustCrypto/utils)
+- [ctutils 0.4.9](https://github.com/RustCrypto/utils)
 
 ````text
 Copyright (c) 2025-2026 The RustCrypto Project Developers
@@ -5306,7 +5308,7 @@ SOFTWARE.
 
 Used by:
 
-- [libc 0.2.191](https://github.com/rust-lang/libc)
+- [libc 0.2.192](https://github.com/rust-lang/libc)
 
 ````text
 Copyright (c) The Rust Project Developers
@@ -5440,39 +5442,6 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [libmimalloc-sys 0.1.49](https://github.com/purpleprotocol/mimalloc_rust/tree/master/libmimalloc-sys)
-- [mimalloc 0.1.52](https://github.com/purpleprotocol/mimalloc_rust)
-
-````text
-Copyright 2019 Octavian Oncescu
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-````
-
-Used by:
-
 - [fluvio-wasm-timer 0.2.5](https://github.com/tomaka/wasm-timer)
 
 ````text
@@ -5595,7 +5564,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [libmimalloc-sys 0.1.49](https://github.com/purpleprotocol/mimalloc_rust/tree/master/libmimalloc-sys)
+- [libmimalloc-sys 3.7.3](https://github.com/microsoft/mimalloc)
 
 ````text
 MIT License
@@ -5787,7 +5756,7 @@ SOFTWARE.
 
 Used by:
 
-- [davey 0.2.0](https://github.com/Snazzah/davey)
+- [davey 0.2.1](https://github.com/Snazzah/davey)
 
 ````text
 MIT License
@@ -5815,8 +5784,34 @@ SOFTWARE.
 
 Used by:
 
+- [mimalloc 3.7.3](https://github.com/microsoft/mimalloc)
+
+````text
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+````
+
+Used by:
+
 - [tokio-util 0.7.20](https://github.com/tokio-rs/tokio)
-- [tokio 1.54.1](https://github.com/tokio-rs/tokio)
+- [tokio 1.55.0](https://github.com/tokio-rs/tokio)
 
 ````text
 MIT License
@@ -5880,7 +5875,7 @@ Used by:
 - [lazy_static 1.5.1](https://github.com/rust-lang-nursery/lazy-static.rs)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
 - [pin-project-lite 0.2.19](https://github.com/taiki-e/pin-project-lite)
-- [proc-macro2 1.0.107](https://github.com/dtolnay/proc-macro2)
+- [proc-macro2 1.0.113](https://github.com/dtolnay/proc-macro2)
 - [quote 1.0.47](https://github.com/dtolnay/quote)
 - [ref-cast-impl 1.0.27](https://github.com/dtolnay/ref-cast)
 - [ref-cast 1.0.27](https://github.com/dtolnay/ref-cast)
@@ -5891,9 +5886,9 @@ Used by:
 - [serde_json 1.0.157](https://github.com/serde-rs/json)
 - [sonic-rs 0.5.12](https://github.com/cloudwego/sonic-rs)
 - [syn 2.0.119](https://github.com/dtolnay/syn)
-- [syn 3.0.10](https://github.com/dtolnay/syn)
-- [thiserror-impl 2.0.21](https://github.com/dtolnay/thiserror)
-- [thiserror 2.0.21](https://github.com/dtolnay/thiserror)
+- [syn 3.0.11](https://github.com/dtolnay/syn)
+- [thiserror-impl 2.0.24](https://github.com/dtolnay/thiserror)
+- [thiserror 2.0.24](https://github.com/dtolnay/thiserror)
 - [unicode-ident 1.0.27](https://github.com/dtolnay/unicode-ident)
 - [zmij 1.0.23](https://github.com/dtolnay/zmij)
 
@@ -5926,7 +5921,7 @@ DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [tracing-core 0.1.36](https://github.com/tokio-rs/tracing)
+- [tracing-core 0.1.37](https://github.com/tokio-rs/tracing)
 
 ````text
 The MIT License (MIT)
@@ -6013,7 +6008,7 @@ THE SOFTWARE.
 
 Used by:
 
-- [memchr 2.8.3](https://github.com/BurntSushi/memchr)
+- [memchr 2.8.4](https://github.com/BurntSushi/memchr)
 
 ````text
 The MIT License (MIT)
@@ -6071,7 +6066,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Used by:
 
-- [aws-lc-sys 0.47.0](https://github.com/aws/aws-lc-rs)
+- [aws-lc-sys 0.48.0](https://github.com/aws/aws-lc-rs)
 
 ````text
 The MIT License (MIT)

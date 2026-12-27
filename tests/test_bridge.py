@@ -232,7 +232,7 @@ def test_a_failing_callback_is_logged_and_the_bridge_keeps_working(
     failures = {
         (record.levelno, str(record.exc_info[1]))
         for record in caplog.records
-        if record.name == "bostie.bridge" and record.exc_info is not None
+        if record.name == "bostie.bridge" and record.exc_info
     }
     assert failures == {(logging.ERROR, "handler exploded")}
 

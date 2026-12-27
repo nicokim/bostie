@@ -1,5 +1,5 @@
 ---
-source: 2ee95f317499fe403f0b728d5caa99b8854b93d5
+source: 971ee672e470c7c910b1ea711b43b6988d92732a
 description: "Installiere bostie mit pip: vorgebaute Wheels für Linux, macOS und Windows ab Python 3.12, Free-Threaded-Builds, das testing-Extra und Builds aus dem Quellcode."
 ---
 
@@ -41,7 +41,7 @@ Für Sprachkanäle brauchst du nichts weiter: Dekodierung, Opus und Verschlüsse
 
 Wo kein Wheel passt, baut pip bostie aus seiner Quelldistribution. Das gilt auch, wenn du einen Klon des Repositorys mit `pip install path/to/bostie` installierst. Der Build braucht:
 
-- Rust 1.100 oder neuer, installiert mit [rustup](https://rustup.rs).
+- Rust 1.101 oder neuer, installiert mit [rustup](https://rustup.rs).
 - [CMake](https://cmake.org/download/) und einen C-Compiler, die libopus bauen.
 
 Er kompiliert den Rust-Kern und libopus, was ein paar Minuten dauert.

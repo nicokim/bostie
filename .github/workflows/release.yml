@@ -20,7 +20,7 @@ jobs:
       released: ${{ steps.release.outputs.release_created }}
     steps:
       - id: release
-        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
 
   wheels:
     needs: release-please
@@ -61,6 +61,8 @@ jobs:
           older=$(uv python find 3.14t)
           newer=$(uv python find 3.15t)
           echo "interpreters=-i ${older//\\//} -i ${newer//\\//}" >> "$GITHUB_OUTPUT"
+      - if: runner.os != 'Linux'
+        run: rustup toolchain install stable --profile minimal
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           target: ${{ matrix.target }}
