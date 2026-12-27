@@ -1,5 +1,5 @@
 ---
-source: a95f1211f80aa1fe37d568699ddca680b3c3ed9d
+source: 1ba9fe8e9356d631a288006f04531525bf278af0
 description: "bostie로 Discord OAuth2를 씁니다. PKCE 인증 URL, 코드 교환과 갱신, 사용자 토큰으로 API 호출, 연결된 역할 메타데이터를 다룹니다."
 ---
 
@@ -31,10 +31,12 @@ bostie는 인증 코드 그랜트(authorization code grant)만 만듭니다. Dis
 
 | 메서드 | 동작 |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | 리디렉션으로 받은 코드를 `AccessToken`으로 바꿉니다 |
-| `refresh(client_id=, client_secret=, refresh_token=)` | 기존 토큰이 만료되기 전에 새 토큰을 받습니다 |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | 리디렉션으로 받은 코드를 `AccessToken`으로 바꿉니다 |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | 기존 토큰이 만료되기 전에 새 토큰을 받습니다 |
 | `revoke(client_id=, client_secret=, token=)` | 토큰과 그 토큰이 발급한 모든 토큰의 인증을 끝냅니다 |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | 앱 소유자 또는 그 팀을 위한 토큰을 받습니다 |
+
+`client_secret`이 항상 필요한 것은 아닙니다. `exchange_code`는 `code_verifier`를 보낼 때, `refresh`는 Developer Portal의 앱 **OAuth2** 페이지에서 **Public Client**가 켜져 있을 때 생략할 수 있습니다. Discord는 시크릿을 함께 보내더라도 PKCE로는 `role_connections.write` 스코프를 허가하지 않습니다.
 
 `AccessToken`에는 `access_token`, `token_type`, 초 단위의 `expires_in`, `scope`(허가된 스코프를 공백으로 구분한 값), `refresh_token`이 있습니다. `bot` 스코프를 포함한 코드 그랜트는 봇이 참여한 `guild`도 반환하고, `webhook.incoming`을 포함하면 만들어진 `webhook`도 반환합니다. 토큰의 `repr`은 비밀 값을 숨기므로, 토큰을 로그에 남겨도 유출되지 않습니다.
 

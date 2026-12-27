@@ -1,5 +1,5 @@
 ---
-source: a95f1211f80aa1fe37d568699ddca680b3c3ed9d
+source: 1ba9fe8e9356d631a288006f04531525bf278af0
 description: "bostie で使う Discord OAuth2。PKCE 付き認可 URL、コード交換と更新、ユーザートークンでの API 呼び出し、リンクされたロールのメタデータを扱います。"
 ---
 
@@ -31,10 +31,12 @@ bostie が作成するのは、認可コードグラントの URL だけです�
 
 | メソッド | 動作 |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | リダイレクトで受け取ったコードを `AccessToken` に交換します |
-| `refresh(client_id=, client_secret=, refresh_token=)` | 古いトークンが失効する前に新しいトークンを取得します |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | リダイレクトで受け取ったコードを `AccessToken` に交換します |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | 古いトークンが失効する前に新しいトークンを取得します |
 | `revoke(client_id=, client_secret=, token=)` | トークンと、そのトークンから発行されたすべてのトークンの認可を終了します |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | アプリのオーナー（またはそのチーム）のトークンを取得します |
+
+`client_secret` は常に必要なわけではありません。`exchange_code` は `code_verifier` を送る場合に、`refresh` は Developer Portal にあるアプリの **OAuth2** ページで **Public Client** が有効な場合に省略できます。シークレットを送っても、PKCE では `role_connections.write` スコープは許可されません。
 
 `AccessToken` は `access_token`、`token_type`、秒単位の `expires_in`、`scope`（許可されたスコープを空白で区切ったもの）、`refresh_token` を持ちます。`bot` スコープを含むコードグラントでは、Bot が参加した `guild` も返されます。`webhook.incoming` を含む場合は、作成された `webhook` も返されます。トークンの `repr` は秘密情報を隠すので、ログに出しても漏れることはありません。
 

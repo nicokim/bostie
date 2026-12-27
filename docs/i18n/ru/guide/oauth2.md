@@ -1,5 +1,5 @@
 ---
-source: a95f1211f80aa1fe37d568699ddca680b3c3ed9d
+source: 1ba9fe8e9356d631a288006f04531525bf278af0
 description: "OAuth2 Discord с bostie: URL авторизации с PKCE, обмен кода и обновление токена, вызовы API с токеном пользователя и метаданные связанных ролей."
 ---
 
@@ -31,10 +31,12 @@ bostie строит только поток с кодом авторизации
 
 | Метод | Что делает |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | превращает код из перенаправления в `AccessToken` |
-| `refresh(client_id=, client_secret=, refresh_token=)` | новый токен до истечения старого |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | превращает код из перенаправления в `AccessToken` |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | новый токен до истечения старого |
 | `revoke(client_id=, client_secret=, token=)` | прекращает авторизацию токена и всех выданных им токенов |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | токен владельца приложения или его команды |
+
+`client_secret` нужен не всегда: `exchange_code` может обойтись без него, если отправляет `code_verifier`, а `refresh` — если на странице **OAuth2** приложения в Developer Portal включён **Public Client**. Discord не предоставляет область доступа `role_connections.write` с PKCE, даже если передан секрет.
 
 У `AccessToken` есть `access_token`, `token_type`, `expires_in` в секундах, `scope` (предоставленные области доступа через пробел) и `refresh_token`. Поток с кодом, включавший область доступа `bot`, возвращает ещё и `guild`, на который зашёл бот, а поток с `webhook.incoming` — созданный им `webhook`. `repr` токена скрывает секреты, так что запись токена в лог их не раскрывает.
 
