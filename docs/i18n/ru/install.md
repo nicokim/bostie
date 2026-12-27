@@ -1,5 +1,5 @@
 ---
-source: 971ee672e470c7c910b1ea711b43b6988d92732a
+source: 2ee95f317499fe403f0b728d5caa99b8854b93d5
 description: "Установка bostie через pip: wheel-пакеты для Linux, macOS и Windows на Python 3.12 и новее, сборки free-threaded, зависимость testing и сборка из исходников."
 ---
 
@@ -41,7 +41,7 @@ pip install "bostie[testing]"
 
 Если подходящего wheel-пакета нет, pip собирает bostie из дистрибутива с исходным кодом. То же происходит при установке клона репозитория командой `pip install path/to/bostie`. Для сборки нужны:
 
-- Rust 1.101 или новее, установленный через [rustup](https://rustup.rs).
+- Rust 1.100 или новее, установленный через [rustup](https://rustup.rs).
 - [CMake](https://cmake.org/download/) и компилятор C — они собирают libopus.
 
 Сборка компилирует ядро на Rust и libopus и занимает несколько минут.
