@@ -61,6 +61,8 @@ jobs:
           older=$(uv python find 3.14t)
           newer=$(uv python find 3.15t)
           echo "interpreters=-i ${older//\\//} -i ${newer//\\//}" >> "$GITHUB_OUTPUT"
+      - if: runner.os != 'Linux'
+        run: rustup toolchain install stable --profile minimal
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           target: ${{ matrix.target }}
