@@ -30,10 +30,12 @@ bostie builds only the authorization code grant. Discord advises against the imp
 
 | Method | Does |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | turns the code from the redirect into an `AccessToken` |
-| `refresh(client_id=, client_secret=, refresh_token=)` | a new token before the old one expires |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | turns the code from the redirect into an `AccessToken` |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | a new token before the old one expires |
 | `revoke(client_id=, client_secret=, token=)` | ends the authorization of a token and every token it issued |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | a token for the app's owner, or its team |
+
+`client_secret` is not always needed: `exchange_code` can leave it out when it sends a `code_verifier`, and `refresh` when **Public Client** is on in the app's **OAuth2** page of the Developer Portal. Discord does not grant the `role_connections.write` scope with PKCE, even with a secret.
 
 An `AccessToken` has `access_token`, `token_type`, `expires_in` in seconds, `scope` (the granted scopes, separated by spaces) and `refresh_token`. A code grant that included the `bot` scope also returns the `guild` the bot joined, and one with `webhook.incoming` the `webhook` it created. A token's `repr` hides the secrets, so logging one does not leak it.
 

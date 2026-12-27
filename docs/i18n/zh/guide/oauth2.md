@@ -1,5 +1,5 @@
 ---
-source: a95f1211f80aa1fe37d568699ddca680b3c3ed9d
+source: 1ba9fe8e9356d631a288006f04531525bf278af0
 description: "在 bostie 中使用 Discord OAuth2：带 PKCE 的授权 URL、授权码交换与刷新、用用户的令牌调用 API，以及关联身份组元数据。"
 ---
 
@@ -31,10 +31,12 @@ bostie 只构建授权码授权（authorization code grant）。Discord 不建�
 
 | 方法 | 作用 |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | 把重定向中的授权码换成一个 `AccessToken` |
-| `refresh(client_id=, client_secret=, refresh_token=)` | 在旧令牌过期之前获取一个新令牌 |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | 把重定向中的授权码换成一个 `AccessToken` |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | 在旧令牌过期之前获取一个新令牌 |
 | `revoke(client_id=, client_secret=, token=)` | 终止某个令牌及其签发的所有令牌的授权 |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | 获取应用所有者（或其团队）的令牌 |
+
+`client_secret` 并非总是必需：`exchange_code` 在发送 `code_verifier` 时可以省略它；`refresh` 则在 Developer Portal 中应用的 **OAuth2** 页面启用了 **Public Client** 时可以省略。即使同时提供密钥，Discord 也不会通过 PKCE 授予 `role_connections.write` 授权范围。
 
 `AccessToken` 带有 `access_token`、`token_type`、以秒为单位的 `expires_in`、`scope`（已授予的授权范围，以空格分隔）和 `refresh_token`。包含 `bot` 授权范围的授权码授权还会返回机器人加入的 `guild`，包含 `webhook.incoming` 的则返回它创建的 `webhook`。令牌的 `repr` 会隐藏机密信息，因此把它写进日志也不会泄露。
 

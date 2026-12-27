@@ -1,5 +1,5 @@
 ---
-source: a95f1211f80aa1fe37d568699ddca680b3c3ed9d
+source: 1ba9fe8e9356d631a288006f04531525bf278af0
 description: "OAuth2 do Discord com o bostie: URLs de autorização com PKCE, troca do código e renovação, chamadas à API com o token de um usuário e cargos vinculados."
 ---
 
@@ -31,10 +31,12 @@ O bostie só monta o fluxo de código de autorização. O Discord desaconselha o
 
 | Método | Faz |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | transforma o código do redirecionamento em um `AccessToken` |
-| `refresh(client_id=, client_secret=, refresh_token=)` | um token novo antes que o antigo expire |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | transforma o código do redirecionamento em um `AccessToken` |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | um token novo antes que o antigo expire |
 | `revoke(client_id=, client_secret=, token=)` | encerra a autorização de um token e de todos os tokens que ele emitiu |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | um token para o dono do app, ou para a equipe dele |
+
+`client_secret` nem sempre é necessário: `exchange_code` pode omiti-lo quando envia um `code_verifier`, e `refresh`, quando **Public Client** está ativado na página **OAuth2** do app no Developer Portal. O Discord não concede o escopo `role_connections.write` com PKCE, nem mesmo com um segredo.
 
 Um `AccessToken` tem `access_token`, `token_type`, `expires_in` em segundos, `scope` (os escopos concedidos, separados por espaços) e `refresh_token`. Uma troca de código que incluiu o escopo `bot` também retorna o `guild` em que o bot entrou, e uma com `webhook.incoming` o `webhook` que ela criou. O `repr` de um token esconde os segredos, então escrever um no log não o vaza.
 

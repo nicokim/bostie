@@ -1,5 +1,5 @@
 ---
-source: a95f1211f80aa1fe37d568699ddca680b3c3ed9d
+source: 1ba9fe8e9356d631a288006f04531525bf278af0
 description: "Discord-OAuth2 mit bostie: Autorisierungs-URLs mit PKCE, Code-Austausch und Token-Refresh, API-Aufrufe mit Benutzertoken und Metadaten verknüpfter Rollen."
 ---
 
@@ -31,10 +31,12 @@ bostie baut nur den Authorization Code Grant. Discord rät vom Implicit Grant ab
 
 | Methode | Bewirkt |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | wandelt den Code aus der Weiterleitung in ein `AccessToken` um |
-| `refresh(client_id=, client_secret=, refresh_token=)` | ein neues Token, bevor das alte abläuft |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | wandelt den Code aus der Weiterleitung in ein `AccessToken` um |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | ein neues Token, bevor das alte abläuft |
 | `revoke(client_id=, client_secret=, token=)` | beendet die Autorisierung eines Tokens und jedes Tokens, das es ausgestellt hat |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | ein Token für den Eigentümer der App oder ihr Team |
+
+`client_secret` ist nicht immer nötig: `exchange_code` kann es weglassen, wenn es einen `code_verifier` sendet, und `refresh`, wenn **Public Client** auf der Seite **OAuth2** der App im Developer Portal aktiviert ist. Discord gewährt den Scope `role_connections.write` nicht mit PKCE, auch nicht mit einem Secret.
 
 Ein `AccessToken` hat `access_token`, `token_type`, `expires_in` in Sekunden, `scope` (die gewährten Scopes, durch Leerzeichen getrennt) und `refresh_token`. Ein Code Grant, der den Scope `bot` enthielt, gibt außerdem den `guild` zurück, dem der Bot beigetreten ist, und einer mit `webhook.incoming` den `webhook`, den er erstellt hat. Die `repr` eines Tokens verbirgt die Geheimnisse, sodass das Loggen eines Tokens es nicht preisgibt.
 

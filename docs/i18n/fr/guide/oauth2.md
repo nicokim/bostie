@@ -1,5 +1,5 @@
 ---
-source: a95f1211f80aa1fe37d568699ddca680b3c3ed9d
+source: 1ba9fe8e9356d631a288006f04531525bf278af0
 description: "OAuth2 Discord avec bostie : URL d'autorisation avec PKCE, échange du code, rafraîchissement du token, appels API avec le token d'un utilisateur, rôles liés."
 ---
 
@@ -31,10 +31,12 @@ bostie ne construit que l'autorisation par code (authorization code grant). Disc
 
 | Méthode | Effet |
 |---|---|
-| `exchange_code(client_id=, client_secret=, code=, redirect_uri=, code_verifier=None)` | échange le code de la redirection contre un `AccessToken` |
-| `refresh(client_id=, client_secret=, refresh_token=)` | un nouveau token avant que l'ancien n'expire |
+| `exchange_code(client_id=, client_secret=None, code=, redirect_uri=, code_verifier=None)` | échange le code de la redirection contre un `AccessToken` |
+| `refresh(client_id=, client_secret=None, refresh_token=)` | un nouveau token avant que l'ancien n'expire |
 | `revoke(client_id=, client_secret=, token=)` | met fin à l'autorisation d'un token et de tous les tokens qu'il a émis |
 | `exchange_client_credentials(client_id=, client_secret=, scopes=[...])` | un token pour le propriétaire de l'application, ou son équipe |
+
+`client_secret` n'est pas toujours nécessaire : `exchange_code` peut l'omettre quand il envoie un `code_verifier`, et `refresh` quand **Public Client** est activé sur la page **OAuth2** de l'application dans le Developer Portal. Discord n'accorde pas le scope `role_connections.write` avec PKCE, même avec un secret.
 
 Un `AccessToken` a `access_token`, `token_type`, `expires_in` en secondes, `scope` (les scopes accordés, séparés par des espaces) et `refresh_token`. Une autorisation par code qui incluait le scope `bot` renvoie aussi le `guild` que le bot a rejoint, et une autorisation avec `webhook.incoming` le `webhook` qu'elle a créé. Le `repr` d'un token masque les secrets : le journaliser ne les divulgue donc pas.
 

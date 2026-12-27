@@ -89,3 +89,32 @@ def test_a_code_becomes_a_token_whose_bearer_sets_a_role_connection() -> None:
         assert updated.metadata == {"rating": "1800"}
 
     run(scenario)
+
+
+def test_a_public_client_exchanges_and_refreshes_without_a_secret() -> None:
+    async def scenario(fake: FakeDiscord) -> None:
+        async with BearerClient(api_url=fake.api_url) as anonymous:
+            fake.fail("POST", "/oauth2/token", 200, TOKEN)
+            await anonymous.rest.oauth2.exchange_code(
+                client_id=1,
+                code="code",
+                redirect_uri="https://example.com/back",
+                code_verifier="verifier",
+            )
+            fake.fail("POST", "/oauth2/token", 200, TOKEN)
+            await anonymous.rest.oauth2.refresh(client_id=1, refresh_token="refresh")
+        exchanged, refreshed = fake.requests[-2:]
+        assert exchanged.json == {
+            "client_id": "1",
+            "grant_type": "authorization_code",
+            "code": "code",
+            "redirect_uri": "https://example.com/back",
+            "code_verifier": "verifier",
+        }
+        assert refreshed.json == {
+            "client_id": "1",
+            "grant_type": "refresh_token",
+            "refresh_token": "refresh",
+        }
+
+    run(scenario)

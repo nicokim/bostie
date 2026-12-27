@@ -27,12 +27,15 @@ class OAuth2(ResourceGroup):
         self,
         *,
         client_id: int,
-        client_secret: str,
+        client_secret: str | None = None,
         code: str,
         redirect_uri: str,
         code_verifier: str | None = None,
     ) -> AccessToken:
-        """The token for the `code` a user's authorization redirected with."""
+        """The token for the `code` a user's authorization redirected with.
+
+        Discord takes a `code_verifier` in place of the `client_secret`.
+        """
         verifier = {} if code_verifier is None else {"code_verifier": code_verifier}
         return await self._call(
             AccessToken,
@@ -48,9 +51,12 @@ class OAuth2(ResourceGroup):
         return await self._call(Authorization, "GET", "/oauth2/@me")
 
     async def refresh(
-        self, *, client_id: int, client_secret: str, refresh_token: str
+        self, *, client_id: int, client_secret: str | None = None, refresh_token: str
     ) -> AccessToken:
-        """A new token for the authorization `refresh_token` belongs to."""
+        """A new token for the authorization `refresh_token` belongs to.
+
+        Only an app set as a Public Client can leave out `client_secret`.
+        """
         return await self._call(
             AccessToken,
             "POST",
@@ -76,5 +82,6 @@ class OAuth2(ResourceGroup):
         )
 
 
-def _client(client_id: int, client_secret: str) -> dict[str, str]:
-    return {"client_id": str(client_id), "client_secret": client_secret}
+def _client(client_id: int, client_secret: str | None) -> dict[str, str]:
+    secret = {} if client_secret is None else {"client_secret": client_secret}
+    return {"client_id": str(client_id)} | secret
