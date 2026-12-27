@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/nicokim/bostie/compare/v0.5.0...v0.6.0) (2026-12-27)
+
+
+### Features
+
+* **oauth2:** exchange and refresh tokens without a client secret ([#79](https://github.com/nicokim/bostie/issues/79)) ([c90713d](https://github.com/nicokim/bostie/commit/c90713d5c654cdbe00ed5e5cf5bd7f26927e89d3))
+
 ## [0.5.0](https://github.com/nicokim/bostie/compare/v0.4.0...v0.5.0) (2026-12-19)
 
 
