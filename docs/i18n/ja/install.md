@@ -1,5 +1,5 @@
 ---
-source: 2ee95f317499fe403f0b728d5caa99b8854b93d5
+source: 971ee672e470c7c910b1ea711b43b6988d92732a
 description: "pip で bostie を導入。Linux、macOS、Windows の wheel、Python 3.12 以降、フリースレッド版、testing extra、ソースビルド。"
 ---
 
@@ -41,7 +41,7 @@ pip install "bostie[testing]"
 
 合う wheel がない場合、pip は bostie をソース配布物からビルドします。リポジトリのクローンを `pip install path/to/bostie` でインストールする場合も同じです。ビルドには次のものが必要です。
 
-- Rust 1.100 以降。[rustup](https://rustup.rs) でインストールします。
+- Rust 1.101 以降。[rustup](https://rustup.rs) でインストールします。
 - libopus のビルドに使う [CMake](https://cmake.org/download/) と C コンパイラ。
 
 ビルドでは Rust コアと libopus をコンパイルするため、数分かかります。

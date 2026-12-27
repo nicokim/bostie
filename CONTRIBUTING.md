@@ -4,7 +4,7 @@ Thanks for helping with bostie. Questions, bug reports and feature ideas go in t
 
 ## Setup
 
-You need Python 3.12 or newer, [Rust](https://rustup.rs) 1.100 or newer, [uv](https://docs.astral.sh/uv/) and [CMake](https://cmake.org/download/), which builds the bundled libopus.
+You need Python 3.12 or newer, [Rust](https://rustup.rs) 1.101 or newer, [uv](https://docs.astral.sh/uv/) and [CMake](https://cmake.org/download/), which builds the bundled libopus.
 
 ```sh
 uv sync                    # builds the Rust extension and installs the dev tools
@@ -43,7 +43,7 @@ uv run zizmor --offline .github
 
 `cargo fmt --all` and `uv run ruff format` fix the formatting. ruff leaves long strings and docstrings alone, though, so `ruff check` can still report E501. ruff runs every rule but the few `pyproject.toml` turns off, and `python/bostie/voice/ruff.toml` adds the import bans that keep the voice layers on the public voice API; mypy runs in strict mode on the tests as well as the library, and pyright checks the library in strict mode. The two `git grep` lines fail on any comment in code, `# noqa` and `# type: ignore` included: fix what the checker found, or, where a rule is wrong for a whole file, add a per-file ignore with its reason in `pyproject.toml`. If you change `crates/bostie-native`, update `python/bostie/_native.pyi` to match or stubtest fails.
 
-Another workflow checks the dependencies on every pull request and each week: `cargo deny check advisories bans sources`, `cargo shear` and `uv audit --locked --preview-features audit-command`. Install the tools at the versions it pins with `cargo install --locked cargo-deny@0.20.2 cargo-shear@1.14.0`. When you add or bump a Rust dependency, regenerate the notices with `cargo about generate --locked -m crates/bostie-native/Cargo.toml -o THIRD-PARTY-NOTICES.md about.hbs`, using the cargo-about version CI pins (`cargo install cargo-about --locked --features cli --version 0.9.3`).
+Another workflow checks the dependencies on every pull request and each week: `cargo deny check advisories bans sources`, `cargo shear` and `uv audit --locked --preview-features audit-command`. Install the tools at the versions it pins with `cargo install --locked cargo-deny@0.22.3 cargo-shear@1.14.1`. When you add or bump a Rust dependency, regenerate the notices with `cargo about generate --locked -m crates/bostie-native/Cargo.toml -o THIRD-PARTY-NOTICES.md about.hbs`, using the cargo-about version CI pins (`cargo install cargo-about --locked --features cli --version 0.9.3`).
 
 CI runs the tests on Linux, macOS and Windows, with Python 3.12 to 3.15 and the free-threaded 3.14t and 3.15t.
 

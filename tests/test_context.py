@@ -88,8 +88,10 @@ class Interactions:
 def run_bot(
     scenario: Callable[[Interactions], Coroutine[Any, Any, None]], **options: Any
 ) -> None:
+    settings: dict[str, Any] = {"auto_defer": None} | options
+
     async def main(fake: FakeDiscord) -> None:
-        bot = Bot(api_url=fake.api_url, **({"auto_defer": None} | options))
+        bot = Bot(api_url=fake.api_url, **settings)
         async with running(bot, fake):
             await scenario(Interactions(fake, bot))
 

@@ -135,7 +135,7 @@ def failures(caplog: pytest.LogCaptureFixture) -> list[tuple[int, str]]:
     return [
         (record.levelno, str(record.exc_info[1]))
         for record in caplog.records
-        if record.name == "bostie.bot" and record.exc_info is not None
+        if record.name == "bostie.bot" and record.exc_info
     ]
 
 
